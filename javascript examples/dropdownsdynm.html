@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdowns</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        var values=["Choose Area","Dharmavaram","Puttaparthi","Hindupur","Penukonda","pawagada"];
+       function Bodyload(){
+        var select=document.createElement("select");
+        var opt1=document.createElement("option");
+        var opt2=document.createElement("option");
+        var opt3=document.createElement("option");
+        var opt4=document.createElement("option");
+        var opt5=document.createElement("option");
+        opt1.text="Choose City";
+        opt1.style.color="grey";
+        opt2.text="Anantapur";
+        opt3.text="Bangalore";
+        opt4.text="Chennai";
+        opt5.text="Hyderabad";
+        select.className="form-select w-25 m-4";
+        select.appendChild(opt1);
+        select.appendChild(opt2);
+        select.appendChild(opt3);
+        select.appendChild(opt4);
+        select.appendChild(opt5);
+        document.querySelector("div").appendChild(select);
+
+       var choose=document.createElement("select");
+       choose.className="form-select w-25 m-4";
+       values.map(function(value){
+        var list=document.createElement("option");
+        list.text=value;
+        list.value=value;
+        choose.appendChild(list);
+       })
+       document.getElementById("mass").appendChild(choose);
+
+       var btn=document.createElement("button");
+       btn.className="btn btn-success m-4";
+       btn.innerHTML="Submit";
+       document.getElementById("mass").appendChild(btn);
+       }
+    </script>
+</head>
+<body onload="Bodyload()">
+    <div>
+         
+    </div>
+    <div id="mass">
+
+    </div>
+</body>
+</html>

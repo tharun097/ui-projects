@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p::first-letter{
+            margin-left: 20px;
+            font-size: 40px;
+            color: aqua;
+            float:left;
+            font-weight: bold;
+            margin-right:20px;
+            margin-bottom:-20px;
+        }
+        p::first-line{
+            color:blueviolet;
+        }
+        p::selection{
+            color: green;
+            background-color: burlywood;
+            font-size: 20px;
+        }
+        ol{
+            display: flex;
+            list-style: none;
+            column-gap: 20px;
+            background-color: brown;
+            width:500px;
+        }
+        li::after{
+            content: "-->";
+        }
+        li:last-child::after{
+            content: "";
+        }
+        li:last-child{
+            color: grey;
+        }
+        input::placeholder{
+            background-color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <p align="justify">
+        A paragraph is a self-contained unit of discourse in writing dealing with a particular point or idea. Though not required by the orthographic conventions of any language with a writing system, paragraphs are a conventional means of organizing extended segments of prose,
+        A paragraph is a self-contained unit of discourse in writing dealing with a particular point or idea. Though not required by the orthographic conventions of any language with a writing system, paragraphs are a conventional means of organizing extended segments of prose,
+        A paragraph is a self-contained unit of discourse in writing dealing with a particular point or idea. Though not required by the orthographic conventions of any language with a writing system, paragraphs are a conventional means of organizing extended segments of prose.
+    </p>
+    <ol>
+        <li>Home</li>
+        <li>Electronics</li>
+        <li>Mobiles</li>
+        <li>Laptops</li>
+        <li>Ipads</li>
+    </ol>
+    <input type="text" placeholder="Enter">
+</body>
+</html>

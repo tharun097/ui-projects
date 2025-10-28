@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>password match</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function VerifyUser(){
+            var user=document.getElementById("user").value;
+            var userr=document.getElementById("use");
+            if((user.charCodeAt(0))>=65 && user.charCodeAt((user.length)-1)<=90)
+            {
+                userr.innerHTML="Valid".fontcolor("green");
+            }
+            else{
+                userr.innerHTML="Invalid".fontcolor("red");
+            }
+        }
+        function ChangeMeter(min,max,value){
+            var meter=document.querySelector("meter");
+            meter.min=min;
+            meter.max=max;
+            meter.value=value;
+        }
+        function ChangeClick(){
+            var passed=document.getElementById("pass").value;
+            var passer=document.getElementById("msg");
+            var reg=/(?=.*[A-Z])\w{4,15}/;
+            if(passed.match(reg)){
+                passer.innerHTML="Strong Password".fontcolor("green");
+                ChangeMeter(1,100,100).fontcolor("green");
+            }
+            else{
+                if(passed.length<4){
+                    passer.innerHTML="Poor Password".fontcolor("yellow");
+                    ChangeMeter(1,100,50).fontcolor("yellow");
+                }
+                else{
+                    passer.innerHTML="weak password".fontcolor("red");
+                    ChangeMeter(1,100,10).fontcolor("red");
+                }
+            }
+        }
+    </script>
+    <style>
+        input, meter {
+            width: 200px;
+        }
+        meter {
+            height:15px;
+        }
+    </style>
+</head>
+<body class="container-fluid mt-4">
+    <form class="container form-control border border-1 w-25 border-info">
+        <h1 class="text-center fst-italic fw-bold text-info">Login</h1>
+        <div class="d-flex justify-content-center mt-4">
+            <dl>
+                <dd><input type="hidden" name="user_id" value="urs_enemy444"></dd>
+                <dt class="fst-italic fw-light">Username</dt>
+                <dd class="mt-2"><input type="text" onkeyup="VerifyUser()" name="username" id="user" class="form-control "></dd>
+                <dd id="use"></dd>
+                <dt class="fst-italic fw-light">Password</dt>
+                <dd class="mt-2"><input type="password" onkeyup="ChangeClick()" name="password" id="pass" class="form-control " required></dd>
+                <dd id="msg"></dd>
+                <div>
+                    <meter min="1" max="100" value="1" onchange="ChangeMeter()"></meter>
+                </div>
+                <button class="btn btn-primary w-100">Login</button>
+            </dl>
+        </div>
+    </form>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

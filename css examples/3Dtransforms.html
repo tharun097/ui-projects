@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Transforms</title>
+    <style>
+        .d{
+            width: 300px;
+            height: 300px;
+            border:2px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("../public/images/my\ logo.jpg"),url("../public/images/trailpics.jpg");
+            background-repeat:no-repeat,repeat-y;
+            background-position: center center;
+            border-radius: 900px;
+            transition: 5s;
+            transition-delay: 3s;
+        }
+        .d:hover{
+            transform: matrix(1.5,0,0,.1.5,100,100);
+            border: 3px solid transparent;
+            border-image: url(../public/images/favicon.ico) space 100;
+            width: 800px;
+            height: 800px;
+            transition-property:;
+            border-radius: 500px;
+            transition-duration: 5s;
+            transition-delay: 3s;
+            transition-timing-function:cubic-bezier(1, 0, 0, 1);
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="d">
+            <h1>BTR</h1>
+        </div>
+    </div>
+</body>
+</html>

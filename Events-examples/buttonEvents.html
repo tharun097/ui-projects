@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Events</title>
+    <script>
+        function redirect(){
+            location.href="../public/Shopper.html";
+        }
+        function zoom(){
+            window.open("../public/images/trailpics.jpg","Tharun","width=500 height=500");
+        }
+        document.oncontextmenu=function(){
+            alert("right click disabled");
+            return false;
+        }
+        document.onselectstart=function(){
+            alert("selection of content[copy and paste disabled strictly]");
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <a href="../public/images/bag.jpg" target="_blank">Anu</a>
+    <div>
+        <h1>Button Events</h1>
+        <li>onclick</li>
+        <li>ondblclick</li>
+        <li>oncontextmenu</li>
+        <li>onselectstart</li>
+    </div>
+    <div>
+        <button onclick="redirect()">Shop</button>
+        <div>
+            <img ondblclick="zoom()" src="../public/images/trailpics.jpg" width="300" height="300">
+        </div>
+    </div>
+</body>
+</html>

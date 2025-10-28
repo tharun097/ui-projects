@@ -1,0 +1,36 @@
+h1{
+    color: aqua;
+    text-align: center;
+    background-color: black;
+    width: 50%;
+    align-content: center;
+    margin-left: 350px;
+}
+h1 span{
+    color:rgb(0, 128, 64);
+}
+dl{
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    background-color:darkslateblue;
+}
+dt{
+    background-color: antiquewhite;
+    color: black;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:10px;
+    width:80%;
+}
+dd{
+    background-color:bisque;
+    color:red;
+    font-size:15px;
+    font-style:italic;
+    margin-bottom:10px;
+}
+marquee{
+    color: green;
+    font-weight: bold;
+    font-size: 20px;
+}

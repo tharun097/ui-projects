@@ -1,0 +1,51 @@
+.container {
+  border: 1px solid rgb(100, 37, 0);
+  padding: 10px;
+  font-family: Arial;
+  color: rgb(0, 13, 100);
+  background-color: rgb(151, 160, 149);
+  box-shadow: 5px 4px 2px rgb(127, 23, 91);
+}
+.container p {
+  text-shadow: 5px 4px 2px rgb(60, 159, 157);
+}
+.container li {
+  width: 10px;
+  height: 10px;
+  margin-bottom: 7px;
+}
+
+.container1 {
+  border: 1px solid rgb(100, 37, 0);
+  background-color: rgb(151, 160, 149);
+  box-shadow: 5px 4px 2px rgb(127, 23, 91);
+  color: rgb(0, 13, 100);
+  padding: 5px;
+  font-size: medium;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+fieldset {
+  border: 1px solid rgb(100, 37, 0);
+  box-shadow: 5px 4px 2px rgb(127, 23, 91);
+  background-color: rgb(151, 160, 149);
+  margin-top: 20px;
+  padding: 5px;
+  font-family: Arial;
+  color: rgb(0, 13, 100);
+}
+fieldset legend {
+  border: 1px solid rgb(100, 37, 0);
+  background-color: rgb(11, 11, 11);
+  color: aqua;
+}
+
+pre {
+  text-decoration: dotted;
+  line-height: 25px;
+  color: pink;
+  background-color: rgb(136, 135, 222);
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+}
+
+/*# sourceMappingURL=main.css.map */

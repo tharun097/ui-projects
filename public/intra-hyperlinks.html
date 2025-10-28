@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>intra-hyperlinks</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        function ViewClick(){
+            var now=new Date();
+            var val=document.getElementById("list");
+            switch(location.hash){
+                case "#home":
+                     val.innerHTML+=`Home:${now.toLocaleDateString()}-${now.toLocaleTimeString()}<br>`;
+                     break;
+                case "#mens":
+                     val.innerHTML+=`Men's Fashion:${now.toLocaleDateString()}-${now.toLocaleTimeString()}<br>`;
+                     break;
+                case "#womens":
+                     val.innerHTML+=`Women's Fashion:${now.toLocaleDateString()}-${now.toLocaleTimeString()}<br>`;
+                     break;
+                case "#kids":
+                     val.innerHTML+=`Kid's Fashion:${now.toLocaleDateString()}-${now.toLocaleTimeString()}<br>`;
+                     break;
+            }
+        }
+
+    </script>
+    <style>
+        header{
+            background-color: darkcyan;
+            text-align: center;
+            height:200px;
+        }
+        .im{
+            display: flex;
+            justify-content: space-around;
+        }
+        header img{
+            border:2px solid black;
+            height:120px;
+        }
+        h1{
+            color:black;
+            font-family:cursive;
+        }
+        section{
+            display: flex;
+            grid-template-columns:3fr 9fr;
+        }
+        ul {
+            list-style: none;
+            margin-left: -40px;
+        }
+        nav{
+            border:3px solid brown;
+        }
+        li {
+            width: 200px;
+            background-color:black;
+            color:white;
+            font-size: 20px;
+            padding: 3px;
+            margin-bottom: 20px;
+            border-radius:5px;
+        }
+        a{
+            text-decoration:dotted;
+            color: fuchsia;
+        }
+        main {
+            height: 400px;
+            overflow: auto;
+            border:2px solid blue;
+        }
+        body{
+            background-color:rgba(87, 101, 27, 0.533);
+        }
+        figcaption{
+            background-color: black;
+            color: aliceblue;
+            width:100px;
+            margin-left:500px;
+        }
+        .btn-close{
+            background-color: black;
+            color: white;
+            width:150px;
+            text-align: center;
+        }
+        a:visited{
+            color: green;
+        }
+        .back{
+            text-align: center;
+            background-color: black;
+            width: fit-content;
+            margin-left:700px;
+        }
+        .sye:target{
+            background-color: black;
+            color: darkturquoise;
+            font-size: larger;
+        }
+        footer ul{
+            display: flex;
+            justify-content: space-around;
+        }
+        .foot{
+            display: grid;
+            grid-template-columns:4fr 4fr 4fr;
+            column-gap:20px;
+        }
+        .title{
+            font-size: larger;
+            font-family:cursive;
+            font-weight: bolder;
+            padding:10px;
+        }
+        .sub-title{
+            font-family: monospace;
+            margin-top:20px;
+            text-decoration: underline;
+            font-weight: bolder;
+        }
+        .circle{
+            margin-top:10px;
+        }
+
+    </style>
+  </head>
+  <body>
+    <header>
+        <h1>Shopper.</h1>
+        <div class="im"><div><a href="#home"><img src="images/amazon-banner.jpg" width="300"></a></div>
+        <div><a href="#mens"><img src="images/ad2.jpg" ></a></div>
+        <div><a href="#womens"><img src="images/ad4.jpg" ></a></div>
+        <div><a href="#kids"><img src="images/ad6.jpg"></a></div></div>
+        
+    </header>
+    <section>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#mens">Men's Fashion</a></li>
+                <li><a href="#womens">Women's Fashion</a></li>
+                <li><a href="#kids">Kid's Fashion</a></li>
+            </ul>
+            <div>
+                <button onclick="ViewClick()">Recently viewed</button>
+                <p id="list"></p>
+            </div>
+        </nav>
+        <main>
+            <div id="home">
+                <h2>Home</h2>
+                <img src="images/amazon-banner.jpg" width="300">
+                <p>Brave is made available to you <a href="#shoe">Shoe-Offers</a> under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+            </div>
+            <div id="mens">
+                <h2>Men's Fashion</h2>
+                <img src="images/ad2.jpg">
+                <div class="btn-close"><a href="#home">Back to Top</a></div>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+            </div>
+            <div id="womens">
+                <h2>Women's Fashion</h2>
+                <img src="images/ad4.jpg">
+                <div class="btn-close"><a href="#home">Back to Top</a></div>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+            </div>
+            <div id="kids">
+                <h2>Kids Fashion</h2>
+                <img src="images/ad6.jpg">
+                <div class="btn-close"><a href="#home">Back to Top</a></div>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made <a href="#home">Way to Home</a>available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <figure align="center" id="shoe">
+                    <img src="images/shopper-shoe.jpg">
+                </figure>
+                <figcaption align="center">Footwear offer</figcaption>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+                <p>Brave is made available to you under the Mozilla Public License 2.0 (MPL) and includes open source software under a variety of other licenses. You can read instructions on how to download and build for yourself the specific source code used to create this copy.</p>
+            </div>
+        </main>
+    </section>
+    <footer>
+        <div class="back"><a href="#home">Back to HomePage</a></div>
+        <div>
+            <ul id="site">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#mens">Mens</a></li>
+            <li><a href="#womens">Ladies</a></li>
+            <li><a href="#kids">childs</a></li>
+            <li><a href="#shoe">Show offers</a></li>
+        </div>
+        <div class="foot">
+            <div class="left">
+                <div class="title">Shopper..</div>
+                <div class="icons">
+                    <span class="bi bi-instagram"></span>
+                    <span class="bi bi-facebook"></span>
+                    <span class="bi bi-whatsapp"></span>
+                    <span class="bi bi-linkedin"></span>  
+                    <span class="bi bi-youtube"></span>                
+                </div>
+            </div>
+            <div class="right">
+                <div class="sub-title">Help</div>
+                <div>Any Queries</div>
+                <div>Call us
+                    <dd><b>Tel:</b>-08852-454451</dd>
+                    <dd><b>Ph:</b><a href="tel:9195502585451">7993663637</a></dd><!--interdocumentlinks-->
+                    <dd><b>Skype:</b><a href="tel:9195502585451"><span class="bi bi-skype"></span></a></dd><!--interdocumentlinks-->
+                </div>
+                <div>Email
+                    <dd>Mail us:<a href="mailto:192g1a0509@gmail.com">192g1a0509@gmail.com</a></dd><!--interdocumentlinks-->
+                </div>
+            </div>
+            <div class="right2"><u><b>Sitemap</b></u>
+            <div class="circle">
+                <dt><a href="#home">Home</a></dt>
+                <dt><a href="#mens">Mens Fashion</a></dt>
+                <dt><a href="#womens">Womens Fashion</a></dt>
+                <dt><a href="#kids">Kids Fashion</a></dt>
+                <dt><a href="#shoe">Shoe Offer</a></dt>
+            </div>
+            </div>
+        </div>        
+    </footer>
+  </body>
+</html>

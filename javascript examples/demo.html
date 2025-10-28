@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function bodyload(){
+            fetch("../data/data.json").then(function(res){return res.json();}).then(function(data){
+                document.getElementById("ProdImg").src=data.Photo;
+                document.getElementById("title").innerHTML=data.Title;
+                document.getElementById("rating").innerHTML=`<span class="bg-success text-white rounded p-1">${data.Rating.Rate}<span class="bi bi-star-fill p-2" style="color:yellow;"></span></span><span class="ps-3 text-secondary fst-normal fw-bold">${data.Rating.Count}&nbsp;Ratings&${data.Rating.Reviews}&nbsp;Reviews</span><span><img class="ps-2" src="../public/images/flip_assured.jpg" width="100"></span>`
+                data.Features.map(function(value){
+                    var li=document.createElement("li");
+                    li.innerHTML=value;
+                    document.getElementById("features").appendChild(li);
+                })
+                document.getElementById("price").innerHTML=`&#8377;${data.Price}`;
+                document.getElementById("flip").innerHTML=`<img src="../public/images/flip_assured.jpg" width="80">`;
+
+            })
+        }
+    </script>
+</head>
+<body class="container-fluid" onload="bodyload()">
+    <div class="row mt-4">
+        <div class="col-2">
+            <img id="ProdImg" width="250">
+        </div>
+        <div class="col-8 ps-4">
+            <h2 id="title"></h2>
+            <div id="rating"></div>
+            <ul id="features" class="mt-4">
+
+            </ul>
+        </div>
+        <div class="col-2">
+            <h2 id="price"></h2>
+            <div class="ps-4" id="flip"></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping..</title>
+    <script>
+        function Continuclick(){
+            var Username=document.getElementById("userid").value;
+            var Pass=document.getElementById("pwd").value;
+            if(Username==="tarun" && Pass==="admin"){
+                location.href="../public/Shopper.html";
+            }
+            else{
+                location.href="error.html";
+            }
+        }
+    </script>
+</head>
+<body>
+    <fieldset>
+        <legend>Login Page</legend>
+        <dt>Username:</dt>
+        <dd><input type="text" placeholder="Enter userame" id="userid"></dd>
+        <dt>Password:</dt>
+        <dd><input type="password" placeholder="Enter valid password" id="pwd"></dd>
+        <button onclick="Continuclick()">Continue</button>
+    </fieldset>
+</body>
+</html>

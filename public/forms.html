@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>forms</title>
+    <link rel="stylesheet"  href="../node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body{
+            background-color: brown;
+        }
+        .container{
+            background-color: white;
+            color: black;
+            border:2px solid black;
+            justify-content: center;
+            margin-left:600px;
+            margin-top:140px;
+            height:500px;
+            width:350px;
+            border-radius:15px;
+        }
+        .content{
+            padding:20px;
+        }
+        h2{
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-weight: bold;
+        }
+        .username,.password{
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            padding-bottom:30px;
+            margin-left:50px;
+        }
+        button{
+            background-color:maroon;
+            color: white;
+            width:200px;
+            height: 40px;
+            border-radius:5px;
+            margin-left:40px;
+        }
+        p{
+            margin-left:130px;
+        }
+        .icons{
+            display: flex;
+            column-gap:40px;
+            margin-left:50px;
+            margin-top:30px;
+        }
+        input{
+            size:25px;
+        }
+        .bi-instagram{
+            color:purple;
+        }
+        .bi-facebook,.bi-linkedin{
+            color: blue;
+        }
+        .bi-youtube{
+            color:red;
+        }
+        .bi-whatsapp{
+            color: green;
+        }
+    </style>
+  </head>
+  <body>
+    <form method="get" action="./googlesearch.html">
+        <div class="container">
+            <div class="content">
+                <div>
+                    <h2>Login</h2>
+                </div>
+                <div class="username">
+                    <label for="username" name="user">Username</label><br>
+                    <br>
+                    <input type="text" name="username"  placeholder="Enter Username" autofocus>
+                </div>
+                <div class="password">
+                    <label for="pwd" name="password" pattern="[A-Za-z0-9]{4,15}">Password</label><br>
+                    <br>
+                    <input type="password" name="pwd" placeholder="Enter Password" minlength="6" maxlength="10" required> 
+                </div>
+                <div>
+                    <button>Continue</button>
+                    <br>
+                    <p>or</p>
+                    <button><span class="bi bi-google"></span>&nbsp;Login with Google Account</button>
+                </div>
+            </div>
+            <div class="icons">
+                <a href="https://www.instagram.com"><div class="bi bi-instagram"></div></a>
+                <a href="https://www.facebook.com"><div class="bi bi-facebook"></div></a>
+                <a href="https://www.linkedin.com"><div class="bi bi-linkedin"></div></a>
+                <a href="https://www.youtube.com"><div class="bi bi-youtube"></div></a>
+                <a href="https://www.whatsapp.com"><div class="bi bi-whatsapp"></div></a>
+            </div>
+        </div>
+    </form>
+  </body>
+</html>

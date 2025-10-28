@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        body{
+            background-image:url(../public/images/Weather.jpg);
+            background-size: cover;
+        }
+        .shade {
+            height: 750px;
+            background-color: rgba(0,0,0,0.3);
+            color:white;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-top: -20px;
+            margin-left: -20px;
+            width: 107%;
+            position:relative;
+        }
+        .border{
+            border-bottom:2px solid rgb(172, 167, 167);
+        } 
+        .records dl{
+            display: grid;
+            grid-template-columns: 2fr 2fr 2fr 2fr 2fr 2fr ;
+            row-gap:25px;
+            padding-top:15px;
+            padding-bottom:15px;
+        } 
+        .records{
+            
+            font-weight: bold;
+        } 
+        .final dl{
+            display: grid;
+            grid-template-columns: 10fr 2fr;
+            
+        }
+        .final dt{
+            font-weight: bold;
+            padding-bottom: 15px;
+        }
+        #deg{
+            font-size:80px;
+            font-weight:initial;
+            margin-top:-2px;
+        }
+        .tem{
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top:-25px;
+            margin-bottom:30px;
+        }
+        #hum{
+            border-left:3px solid white;
+        }
+        .place{
+            padding-top: 30px;
+        }
+        .final{
+            padding-top:15px;
+            padding-bottom:15px;
+        }
+    </style>
+</head>
+<body class="container-fluid">
+    <div class="shade container-fluid">
+        <div class="part1">
+            <div class="place">
+                <h2 align="center">Warsaw</h2>
+                <p align="center">clear sky</p>
+            </div>
+            <p align="center" id="deg">7&deg;C</p>
+            <div class="tem">
+                <p>Pressure: 1023</p>
+                <p id="hum"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Humidity: 82&deg;C</p>
+            </div>
+        </div>
+        <div class="border"></div>
+        <div class="records">
+            <dl>
+                <dt>Now</dt>
+                <dd>10</dd>
+                <dd>11</dd>
+                <dd>12</dd>
+                <dd>13</dd>
+                <dd>14</dd>
+                <dt>6.98&deg;</dt>
+                <dd>7.16&deg;</dd>
+                <dd>7.21&deg;</dd>
+                <dd>7.52&deg;</dd>
+                <dd>8.13&deg;</dd>
+                <dd>9.09&deg;</dd>
+            </dl>
+        </div>
+        <div class="border"></div>
+        <div class="final">
+            <dl>
+                <dt>Today</dt>
+                <dd>7&deg;</dd>
+                <dt>Tomorrow</dt>
+                <dd>12&deg;</dd>
+                <dt>Day after tomorrow</dt>
+                <dd>10&deg;</dd>
+            </dl>
+        </div>
+    </div>
+</body>
+</html>

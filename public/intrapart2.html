@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+        <style>
+            .container{
+                display: flex;
+                margin-top:50px;
+            }
+            .topic{
+                border:10px solid black;
+                margin-left:50px;
+                padding:10px;
+                width:80%;
+                background-color: aqua;
+
+            }
+            nav{
+                display: flex;
+                justify-content: center;
+                column-gap:50px;
+            }
+            nav div{
+                background-color: black;
+                color: chartreuse;
+                height:25px;
+                width:50%;
+                text-align: center;
+                border-radius:2px;
+            }
+            a{
+                text-decoration:none;
+            }
+            a:link{
+                color:white;
+            }
+            .topic:target{
+                background-color:brown;
+                color: chartreuse;
+                font-family: cursive;
+                transition:3s;
+                font-weight: bolder;
+                font-variant: small-caps;
+                font-family: sans-serif;
+                font-style:oblique;
+                font-stretch: expanded;
+                font-size: small;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav><div><a href="#html">HTML</a></div>
+                <div><a href="#css">CSS</a></div>
+                <div><a href="#js">JS</a></div></nav>
+        </header>
+        <div class="container">
+            <div class="topic" id="html">
+                <h1>HTML</h1>
+                <p>It is a Markup Lanaguage.</p>
+                <p>Moreover,it is used for presenting the content.</p>
+            </div>
+            <div class="topic" id="css">
+                <h1>CSS</h1>
+                <p>It is used to apply styles to html elements.</p>
+                <p>Special look credits done by CSS.</p>
+            </div>
+            <div class="topic" id="js">
+                <h1>JavaScript</h1>
+                <p>It is a case sensitive Lanaguage.</p>
+                <p>Moreover,it is used for manipulating the DOM.</p>
+            </div>
+        </div>
+    </body>
+</html>

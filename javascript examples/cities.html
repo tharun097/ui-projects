@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cities</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        var cities = ["Delhi", "Hyd", "Mumbai"];
+        function Loadcities(){
+            document.getElementById("lstCities").innerHTML="";
+            cities.map(function(value){
+                var option=document.createElement("option");
+                option.text=value;
+                option.value=value;
+                document.getElementById("lstCities").appendChild(option);
+            })
+            document.getElementById("lblCount").innerHTML=`Total No.of Cities:${cities.length}`;
+        }
+
+        function bodyload(){
+            Loadcities();
+        }
+
+        function AddClick(){
+            var city=document.getElementById("txtCity").value;
+            if(cities.indexOf(city)==-1){
+                confirm(`${city} is added to cities list`);
+                cities.push(city);
+                Loadcities();
+                document.getElementById("txtCity").value = "";
+            }
+            else{
+                alert(`${city} already exists`);
+            }
+        }
+        function SortAsc(){
+            cities.sort();
+            Loadcities();
+        }
+        function SortDsc(){
+            cities.sort();
+            cities.reverse();
+            Loadcities();
+        }
+        function RemoveClick(){
+            var selectedCity=document.getElementById("lstCities").value;
+            var flag = confirm(`Are you sure\nWant to Delete ${selectedCity}`);
+            if(flag==true){
+                cities.splice(cities.indexOf(selectedCity),1);
+                Loadcities();
+            }
+        }
+        function ClearClick(){
+            flag=confirm("Are you Sure?\n Deleting all cities.. ");
+            if(flag==true){
+                cities.length=0;
+                Loadcities();
+            }
+        }
+    </script>
+</head>
+<body class="container-fluid" onload="bodyload()">
+    <div>
+        <div class="input-group w-25 mt-4">
+            <input type="text" placeholder="Enter the City" id="txtCity" class="form-control"><button class="btn btn-info" onclick="AddClick()">Add</button>
+        </div>
+        <div class="mt-3 p-2">
+            <button onclick="SortAsc()" class="btn btn-primary bi bi-sort-alpha-down"></button>
+            <button onclick="SortDsc()" class="btn btn-primary bi bi-sort-alpha-up"></button>
+            <select size="3" id="lstCities" class="form-select w-25 mt-4">
+
+            </select>
+            <label class="form-label" id="lblCount"></label>
+        </div>
+        <div>
+            <button class="btn btn-danger" onclick="RemoveClick()"><span class="bi bi-trash-fill">Remove</span></button>
+            <button class="btn btn-danger" onclick="ClearClick()"><span class="bi bi-trash">Clear All</span></button>
+        </div>
+    </div>
+</body>
+</html>

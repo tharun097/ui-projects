@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #un:read-only{
+            color:grey;
+            cursor: not-allowed;
+        }
+        input:disabled{
+            border: 2px solid red;
+            text-align: center;
+            color: green;
+            cursor: not-allowed;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+        #rad:checked~button{
+            background-color: greenyellow;
+            color: green;
+        }
+        input:focus{
+            background-color: aqua;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <h1>Register Now</h1>
+        <label for="Username" name="username">Username:</label><input type="text" id="un" name="Username" value="Tharun" readonly><br><br>
+        <label for="role" name="Role">User-role:</label><input type="text" name="Username" value="Asst. Software " disabled><br><br>
+        <label for="span" name="Role">Span of life:</label><input type="text" name="span" autofocus>
+        <p>Terms and Conditions apply</p>
+        <input type="radio" id="rad" name="Condition" value="I agree all terms"> I Agree
+        <br>
+        <br>
+            <button>Submit</button>
+    </form>
+</body>
+</html>

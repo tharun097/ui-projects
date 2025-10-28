@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function SetStock(){
+            var stock=document.getElementById("stock");
+            var lblStock=document.getElementById("lblStock");
+            if(stock.checked==true){
+                lblStock.innerHTML="Available".fontcolor("green");
+            }
+            else{
+                lblStock.innerHTML="Out of Stock".fontcolor("red");
+            }
+        }
+        function ToggleClick(){
+            var stock=document.getElementById("stock");
+            stock.checked = (stock.checked==true)?false:true;
+            var lbl=document.getElementById("lblStock");
+            lbl.innerHTML=(stock.checked==true)?"Available".fontcolor("green"):"Out of stock".fontcolor("red");
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <button onclick="ToggleClick()">Toggle</button>
+    </div>
+    <input type="checkbox" onchange="SetStock()" id="stock"> <label id="lblStock">Out of Stock</label>
+</body>
+</html>

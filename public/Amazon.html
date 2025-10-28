@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+        <style>
+            
+            .container{
+                display:grid;
+                grid-template-columns:3fr 3fr 3fr 4fr;
+                margin-top:-250px;
+                column-gap:5px;
+            }
+            .card{
+                height: 450px;
+                margin: 5px;
+                padding: 5px;
+                background-color: white;
+                box-shadow: 2px 2px 2px gray;
+            }
+            .two{
+                display:grid;
+                grid-template-columns:6fr 6fr;
+                width:100%;
+                padding:5px;
+                
+            }
+            .r2,.r3{
+                display:grid;
+                grid-template-columns:6fr 6fr;
+                column-gap:5px;
+                row-gap:5px;
+            }
+            figcaption{
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <img src="images/amazon-banner.jpg" width="100%">
+        </header>
+        <div class="container"> 
+            <div class="card">
+                <p><font face="Arail" size="20" color="black"><b>Electronics</b></font></p>
+                <img src="images/ad1.jpg" width="100%" height="300">
+                <div><font face="Arial" color="blue"><u>see more...</u></font></div>
+            </div>
+            <div class="card">
+                <div class="two">
+                <div><img src="images/ad6.jpg" height="200"><figcaption>Skirts</figcaption></div>
+                <div><img src="images/ad7.jpg" height="200"><figcaption>Shoes</figcaption></div>
+                <div><img src="images/ad4.jpg" height="200"><figcaption>Jeans</figcaption></div>
+                <div><img src="images/ad5.jpg" height="200"><figcaption>T-shirts</figcaption></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="r1">
+                    <font face="Arial" size="15" color="black"><b>Accessories...</b></font>
+                </div>
+                <div class="r2">
+                    <div><img src="images/ad1.jpg" height="120">
+                    <p>picture-1</p></div>
+                    <div><img src="images/ad2.jpg" height="120">
+                    <p>picture-2</p></div>
+                </div>
+                <div class="r3">
+                    <div><img src="images/ad3.jpg" height="120">
+                    <p>picture-3</p></div>
+                    <div><img src="images/ad4.jpg" height="120">
+                    <p>picture-4</p></div>
+                </div>
+                <div class="r4">
+                    <p><font face="Arial" color="blue"><u>Show more</u>...</font></p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h4><font size="15" face="Arial" color="black">Shaving Cleanskit </font></h4>
+                    <img src="images/ad3.jpg" width="100%" height="250">
+                </div>
+                <div>
+                    <font face="cursive" color="red"><u>show more..</u></font>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <font face="Arial" size="20" color="black"><b>Toy factory</b></font>
+                    <img src="images/ad8.jpg" width="100%" height="300">
+                </div>
+                
+            </div>
+        </div>      
+    </body>
+</html>

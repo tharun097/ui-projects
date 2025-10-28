@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <script>
+        function bodyload(){
+            var val=localStorage.getItem("Uid");
+            var user=val.substring(0,val.indexOf("@")).toUpperCase();
+            document.querySelector("p").innerText=`Hello,${user}\nYour username is:${val}`;
+        }
+        function Signoutclick(){
+            localStorage.removeItem("Uid");
+            location.href="login.html";
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <h1>Home</h1>
+    <p></p>
+    <button onclick="Signoutclick()">Signout</button>
+</body>
+</html>

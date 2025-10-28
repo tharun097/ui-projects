@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        ol{
+            list-style: none;
+        }
+        li{
+            padding: 5px;
+            background-color: brown;
+            margin-bottom: 10px;
+            width: 30%;
+            font-size: 20px;
+        }
+        #hov:hover{
+            background-color: black;
+            color: aqua;
+            cursor: grab;
+        }
+        .link a:link{
+            background-color: black;
+            color: palevioletred;
+            font-size:30px;
+        }
+        a:visited{
+            color:paleturquoise;
+        }
+        #act:active{
+            background-color: burlywood;
+            color: black;
+        }
+        .para:target{
+            background-color: blueviolet;
+            color: whitesmoke;
+            font-size: 30px;
+            font-family: cursive;
+            transition: 5s;
+        }
+    </style>
+</head>
+<body>
+    <ol>
+        <li id="hov">Hover class -> :hover </li>
+        <li id="act">Active class -> :active</li>
+        <li class="link"><a href="https://www.shopper.com">link class -> :link</a></li>
+        <li><a href="../public/field-legend.html">visited class -> :visited</a></li>
+        <li id="tar"><a href="#para">Target Class-1 -> :target</a></li>
+        <li id="tar"><a href="#para1">Target Class-2 -> :target</a></li>
+    </ol>
+    <div>
+        <p class="para" id="para">fgxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+        <p class="para" id="para1">xffffffffffffffgfffffffffffffffgxgffffxfggg</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>youtubemytask</title>
+    <link rel="icon" href="images/my.jpg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        .bi-list{
+            font-size:25px;
+            padding:5px;
+        }
+        .left{
+            padding-top:5px;
+        }
+        header{
+            display: flex;
+            justify-content: space-between;
+            position: sticky;
+            top:0px;
+        }
+        .right{
+            margin-right:20px;
+            font-size:20px;
+            margin-top:-5px;
+        }
+        .channel-logo {
+            border-radius: 80px;
+            height: 25px;
+            width: 25px;
+            border:2px solid black;
+        }
+        .mid{
+            display: flex;
+        }
+        .search-button{
+            background-color: black;
+            color: white;
+            width:400px;
+            padding:10px;
+            border-top-left-radius:25px;
+            border-bottom-left-radius:25px;
+        }
+        .bi-search{
+            width:50px;
+            background-color:grey;
+            text-align: center;
+            padding-top:10px;
+            border-top-right-radius:25px;
+            border-bottom-right-radius:25px;
+        }
+        .bi-mic-fill{
+            padding:10px;
+            font-size:20px;
+        }
+        nav div{
+            margin-top:20px;
+            font-size:25px;
+            padding:10px;
+        }
+        section{
+            display: grid;
+            grid-template-columns:1fr 11fr;
+        }
+        main{
+            border-left:2px solid black;
+            height:700px;
+            overflow: auto;
+            margin-top:20px;
+        }
+        .bi-house-door{
+            font-size:30px;
+            padding-top:10px;
+        }
+        figcaption{
+            padding-top:5px;
+            font-size:16px;
+        }
+        .naresh{
+            margin-top:20px;
+            padding:20px;
+            display: grid;
+            grid-template-columns:3fr 7fr 2fr;
+        }
+        .sub-btn{
+            background-color: black;
+            color: white;
+            font-size: 20px;
+            padding: 5px;
+            text-align: center;
+            border-radius: 20px;
+        }
+        .title{
+            font-size:30px;
+            color: black;
+        }
+        .sub-title{
+            font-family: Arial;
+            margin-top:10px;
+            color:grey;
+        }
+        .nav{
+            display: flex;
+            justify-content: space-around;
+            border-bottom:1px solid grey;
+        }
+        .nav div{
+            color: grey;
+            font-family: Arial;
+            font-weight: bold;
+        }
+        .main-ctrl{
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            column-gap: 30px;
+            border-bottom:2px solid grey;
+        }
+        ul {
+            list-style: none;
+            margin-left: -40px;
+        }
+        li {
+            font-family: Arial;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color:gray;
+        }
+        b{
+            color: grey;
+        }
+        article{
+            font-family: sans-serif;
+            font-weight: bold;
+            margin-top:10px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 3fr 3fr 3fr 3fr;
+            column-gap: 10px;
+            margin-bottom: 100px;
+        }
+        .videos1{
+            margin-top:30px;
+        }
+        .btn{
+            display:flex;
+            column-gap:5px;
+            margin-bottom:20px;
+        }
+        .btn div b{
+            color: black;
+        }
+        
+    </style>
+  </head>
+  <body>
+    <header>
+        <div class="left">
+            <span class="bi bi-list"></span>
+            <img src="images/youtubelogo.jpg" width="100">
+        </div>
+        <div class="mid">
+            <div class="search-button">Search</div>
+            <div class="bi bi-search"></div>
+            <div class="bi bi-mic-fill"></div>
+        </div>
+        <div class="right"> 
+            <span class="bi bi-camera-reels-fill"></span>
+            <span class="bi bi-bell"></span>
+            <img src="images/my logo.jpg" width="100" class="channel-logo">
+        </div>
+    </header>
+    <section>
+        <nav>
+            <div class="bi bi-house-door"></div>
+            <figcaption>Home</figcaption>
+            <div class="bi bi-film"></div>
+            <figcaption>Shorts</figcaption>
+            <div class="bi bi-collection-play-fill"></div>
+            <figcaption>Subscriptions</figcaption>
+            <div class="bi bi-tiktok"></div>
+            <figcaption>Library</figcaption>
+        </nav>
+        <main>
+            <img src="images/youtube-banner.jpg" width="100%">
+            <div class="naresh">
+                <div class="logo">
+                    <img src="images/nareshit-logo.jpg" >
+                </div>
+                <div>
+                    <div class="title">Naresh i Technologies</div>
+                    <div class="sub-title">@NareshIT 1.1M subscribers 2.8K videos</div>
+                    <p>We are one of the India's largest software training organization and an Top...<span class="bi bi-chevron-right"></span></p>
+                </div>
+                <div class="sub">
+                    <div class="sub-btn">Subscribe</div>
+                </div>
+            </div>
+            <div class="nav">
+                <div>HOME</div>
+                <div>VIDEOS</div>
+                <div>SHORTS</div>
+                <div>LIVE</div>
+                <div>PLAYLISTS</div>
+                <div>COMMUNITY</div>
+                <div>CHANNELS</div>
+                <div>ABOUT</div>
+            </div>
+            <div class="main-ctrl">
+                <div>
+                    <iframe src="https://www.youtube.com/embed/yBw-6rr5hbA" width="100%" height="250px"></iframe>
+                </div>
+                <div>
+                    <b>167,998 views 3 years ago</b>
+                 <article>Best Software Training Institute with Placements - Naresh i Technologies</article>
+                 <ul>
+                    <li>SQL Server @ 6.00 Pm : <a href="https://bit.ly/443b2J8">https://bit.ly/443b2J8</a></li>
+                    <li>Attend a Free Demo On Full Stack Data Science </li>
+                    <li>Python @ 11.00 AM :-<a href=" https://bit.ly/3CzQAnF"> https://bit.ly/3CzQAnF</a></li>
+                    <li>Ui Full Stack Web DevelopMent @ 8.30 AM </li>
+                 </ul>                  
+                </div>
+            </div>
+            <div class="videos1">
+                <div class="btn">
+                    <div><b>Videos part-1 &nbsp;</b></div>
+                    <div><span class="bi bi-play-btn"></span> &nbsp;<b>Play all</b></div>
+                </div>
+                <div class="row">
+                <div>
+                    <iframe src="https://www.youtube.com/embed/vPauKLk-cn8"></iframe>
+                    <h5>Azure DevOps and Azure Services App Services|Naresh i tecnologies||Azure|Mr.Sudhakar Sharma</h5>
+                </div>
+                <div>
+                    <iframe src="https://www.youtube.com/embed/_A7yBhW8Fx4"></iframe>
+                    <h5>Logging in Spring Boot Applications | Mr. Nataraj | Naresh IT</h5>
+                </div>
+                <div>
+                    <iframe src="https://www.youtube.com/embed/ISjsJ44ZZcU"></iframe>
+                    <h5>It’s a good choice to choose Data Science for freshers | Mr. Shiva Rama Krishna</h5>
+                </div>
+                <div>
+                    <iframe src="https://www.youtube.com/embed/vjWYt8bFp5E"></iframe>
+                    <h5>Tosca | Session-2 Trending Automation Tool Tosca [ Zero Coding Automation Tool] by Mr. Suresh</h5>
+                </div>
+            </div>
+                <div class="row">
+                    <div>
+                        <iframe src="https://www.youtube.com/embed/vPauKLk-cn8"></iframe>
+                        <h5>Azure DevOps and Azure Services App Services|Naresh i tecnologies||Azure|Mr.Sudhakar Sharma</h5>
+                    </div>
+                    <div>
+                        <iframe src="https://www.youtube.com/embed/_A7yBhW8Fx4"></iframe>
+                        <h5>Logging in Spring Boot Applications | Mr. Nataraj | Naresh IT</h5>
+                    </div>
+                    <div>
+                        <iframe src="https://www.youtube.com/embed/ISjsJ44ZZcU"></iframe>
+                        <h5>It’s a good choice to choose Data Science for freshers | Mr. Shiva Rama Krishna</h5>
+                    </div>
+                    <div>
+                        <iframe src="https://www.youtube.com/embed/vjWYt8bFp5E"></iframe>
+                        <h5>Tosca | Session-2 Trending Automation Tool Tosca [ Zero Coding Automation Tool] by Mr. Suresh</h5>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+  </body>
+</html>

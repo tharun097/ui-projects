@@ -1,0 +1,78 @@
+Ex: Cascading Dropdown
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        select {
+            width: 150px;
+        }
+    </style>
+    <script>
+        var categories = ["Select a Category", "Electronics", "Footwear"];
+        var electronics = ["Select Electronics", "Televisions", "Mobiles"];
+        var footwear  = ["Select Footwear", "Boots", "Casuals", "Sneakers"];
+        var products = [];
+
+        function LoadCategories(){
+            categories.map(function(category){
+                var option=document.createElement("option");
+                option.text=category;
+                option.value=category;
+
+                document.getElementById("lstCategories").appendChild(option);
+            })
+        }
+
+        function Loadproducts(){
+            document.getElementById("lstProducts").innerHTML="";
+            products.map(function(product){
+                var opt=document.createElement("option");
+                opt.value=product;
+                opt.text=product;
+
+                document.getElementById("lstProducts").appendChild(opt);
+            })
+        }
+
+        function bodyload(){
+            LoadCategories();
+        }
+
+        function CategoryChanged(){
+            var categoryvalue=document.getElementById("lstCategories").value;
+            switch(categoryvalue)
+            {
+                case "Electronics":
+                products=electronics;
+                Loadproducts();
+                break;
+
+                case "Footwear":
+                products=footwear;
+                Loadproducts();
+                break;
+
+                default:
+                products=["Please choose category"];
+                break;
+            }
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <dl>
+        <dt>Select Category</dt>
+        <dd>
+            <select id="lstCategories" onchange="CategoryChanged()"></select>
+        </dd>
+        <dt>Select Product</dt>
+        <dd>
+            <select id="lstProducts"></select>
+        </dd>
+    </dl>
+</body>
+</html>

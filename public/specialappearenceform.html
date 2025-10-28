@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+        #Age:in-range+span {
+            display: none;
+        }
+        #Age:out-of-range+span {
+            display: block;
+            color:red;
+        }
+        #Password:invalid+span {
+            display: block;
+            color:red;
+        }
+        #Password:valid+span {
+            display: none;
+        }
+        #pwd:required{
+            border: 2px solid brown;
+        }
+        #pwd+span{
+            display: none;
+        }
+        #UserName:valid+span{
+            display: none;
+        }
+        #UserName:invalid+span{
+            display: block;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <dl>
+        <dt>User Name</dt>
+        <dd><input type="text" id="UserName" required><span>User Name Required</span></dd>
+        <dt>Password</dt>
+        <dd><input type="password" id="Password" pattern="[A-Z]{4,10}"><span>Password 4 to 10 Uppercase only</span></dd>
+        <dt>Confirm Password</dt>
+        <dd><input type="password" id="pwd" pattern="[A-Z]{4,10}" required><span>Password 4 to 10 Uppercase only</span></dd>
+        <dt>Age</dt>
+        <dd><input type="number" id="Age" min="15" max="30"><span>Age 15 to 30 only</span></dd>
+    </dl>
+    <button>Register</button>
+</body>
+</html>

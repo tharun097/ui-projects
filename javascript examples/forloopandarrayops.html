@@ -1,0 +1,21 @@
+<script>
+    var vehicles=["Cars","Buses","Jeep","Bikes"];
+    vehicles.push("Trains","Flights");<!--It adds elements at end position of array-->
+    vehicles.unshift("Bicycles","MotorBikes");<!--It adds elements at start position of array-->
+    vehicles.splice(0,1,"RollRoyce","Thar");<!--splice(indexNumber,deleteCount,"item1","item2","item3"...."itemN")-->
+    for(var i=0;i<vehicles.length;i++)
+    {
+        document.write(`${i}-${vehicles[i]}<br>`);
+    }
+    for(var value in vehicles){
+        document.write(value+"<br>");
+        document.write(vehicles[value]+"<br>");
+    }
+    for(var val of vehicles){
+        document.write(val+"<br>");
+    }
+    for(var  property in vehicles)
+    {
+        document.write(`[${property}] : ${vehicles[property]} <br>`);
+    }
+</script>

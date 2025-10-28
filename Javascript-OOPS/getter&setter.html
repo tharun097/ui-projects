@@ -1,0 +1,20 @@
+<script>
+
+    <!--Mutable scenarios-->
+    class item{
+        _itemName;
+
+        get Itemname(){
+            return this._itemName;
+        }
+
+        set Itemname(value){
+            this._itemName=value;
+        }
+    }
+
+    let val=new item;
+    val.Itemname=prompt("Enter item name");
+    document.write(`Brand Name:<b>${val.Itemname}</b>`);
+
+</script>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        fieldset{
+            display: grid;
+            grid-template-columns: 6fr 6fr;
+        }
+    </style>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        $(()=>{
+            $("#btnSubmit").click(()=>{
+                var Name=$("#txtName").val();
+                var Age=$("#txtAge").val();
+                var City=$("#lstCities").val();
+                $("#lblName").html(Name);
+                $("#lblAge").html(Age);
+                $("#lblCity").html(City);
+            });
+
+            $("#lstCities").change((e)=>{
+                if($("#lstCities").val()==-1){
+                    $("#lblCity").html("City Not Available").css("color","red");
+                    $("p").html(`We regret to inform that your slot has been cancelled due to ineffiency at your selected location`.fontcolor("red"));
+                }
+                else{
+                    $("#lblCity").html($("#lstCities").val()).css("color","green");
+                    $("p").html(`Congraluations..!your slot has been successfully booked at ${$("#lstCities").val()} `);
+                }
+            })
+        });
+    </script>
+</head>
+<body>
+    <fieldset>
+        <legend>User Details</legend>
+        <div>
+            <dl>
+                <dt>Name</dt>
+                <dd><input type="text" id="txtName"></dd>
+                <dt>Age</dt>
+                <dd><input type="number" id="txtAge"></dd>
+                <dt>City</dt>
+                <dd>
+                    <select id="lstCities">
+                        <option value="-1">Select City</option>
+                        <option>Delhi</option>
+                        <option>Hyd</option>
+                    </select>
+                </dd>
+            </dl>
+            <button id="btnSubmit">Submit</button>
+        </div>
+        <div>
+            <table border="1" width="100%">
+                <tr>
+                    <td width="100">Name</td>
+                    <td id="lblName"></td>
+                </tr>
+                <tr>
+                    <td>Age</td>
+                    <td id="lblAge"></td>
+                </tr>
+                <tr>
+                    <td>City</td>
+                    <td id="lblCity"></td>
+                </tr>
+            </table>
+        </div>
+    </fieldset>
+    <p align="center"></p>
+</body>
+</html>

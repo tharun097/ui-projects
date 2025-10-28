@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul{
+            list-style: none;
+        }
+        li{
+            background-color: black;
+            color: aquamarine;
+            width: 10%;
+            font-size: 20px;
+            padding: 5px;
+            text-align: center;
+            margin:0px 0px 10px 0px;
+        }
+        .num li{
+            width:35px;
+            height:35px;
+            border-radius:100px;
+            text-align: center;
+            font-size:29px;
+            margin: 0px 0px 3px 0px;
+        }
+        body{
+            border:50px solid transparent;
+            border-image: url(../public/images/BTR.jpg) stretch 100;
+            text-align: center;
+            background-image: linear-gradient(pink 50%,red 30%,green 90%);
+        }
+        h1{
+            background-color: hsla(120deg,50%,40%,0.6);
+            color: hsla(347, 50%, 40%, 0.6);
+            font-size: 60px;
+            height:80px;
+        }
+        .shade{
+            display: grid;
+            grid-template-columns:1fr 11fr;
+            background-color: hsl(120deg,50%,40%);
+        }
+        .cnt li{
+            margin-bottom:17px;
+        }
+        .num li:hover{
+            background-color: blueviolet;
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body>
+    <h1>Box Model</h1>
+    <div class="shade">
+        <div class="num">
+            <ul>
+                <li>1</li>
+                <li>2</li>
+                <li>3</li>
+                <li>4</li>
+                <li>5</li>
+                <li>6</li>
+            </ul>
+        </div>
+        <div class="cnt">
+        <ul>
+            <li>Margins</li>
+            <li>Padding</li>
+            <li>Border</li>
+            <li>Border-Radius</li>
+            <li>Width</li>
+            <li>Height</li>
+        </ul>
+        </div>
+    </div>
+</body>
+</html>

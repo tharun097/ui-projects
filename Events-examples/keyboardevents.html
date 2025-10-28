@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function VerifyUser(){
+            var username = document.getElementById("UserName").value;
+            var userError = document.getElementById("userError");
+
+            fetch("../data/users.json")
+            .then(res=>res.json())
+            .then(users=>{
+                for(var user of users){
+                    if(user.userName===username){
+                        userError.innerHTML = "User Name Taken - Try another".fontcolor('red');
+                        break;
+                    } else {
+                        userError.innerHTML = "User Name Available".fontcolor('green');
+                    }
+                }
+            })
+        }
+        function VerifyPassword(e){
+            var pwdError = document.getElementById("pwdError");
+            if(e.keyCode>=65 && e.keyCode<=90){
+                pwdError.style.display = "block";
+            } else {
+                pwdError.style.display = "none";
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+    <dl>
+        <dt>User Name</dt>
+        <dd>
+            <input type="text" id="UserName" onkeyup="VerifyUser()">
+        </dd>
+        <dd id="userError"></dd>
+        <dt>Password</dt>
+        <dd>
+            <input type="password" id="Password" onkeypress="VerifyPassword(event)">
+        </dd>
+        <dd id="pwdError" style="color:goldenrod; display: none;">
+            <span class="bi bi-exclamation-triangle-fill"></span> Warning : Caps ON
+        </dd>
+    </dl>
+</body>
+</html>

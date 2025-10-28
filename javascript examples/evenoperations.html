@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript">
+        var a=2;
+        var b="two";
+        var c=true;
+    
+        document.write(a+b +"<br>");
+        document.write(a+c +typeof(a+c) +"<br>");
+        document.write(a-b+"<br>");
+        document.write(b+c +"<br>");
+    
+    
+        var list=[1,2,3,10,5,24];
+        var odds=[];
+        var count=0;
+        for(var value of list){
+            if(value%2==0){
+                count++;
+                document.write(`Even Number ${count}=>${value}<br>`);
+            }
+            else{
+               odds.push(value);
+            }
+        }
+        document.write(`Odd Numbers:${odds}<br>`);
+    
+        <!--Count of even numbers and odd numbers using array filter-->
+        var list=[1,2,3,10,5,24];
+        var res=list.filter(function(value){
+            return value%2==0;
+        })
+        document.write(`Count of Even numbers:${res.length}<br>`);
+        document.write(`Count of Odd numbers:${list.length-res.length}<br>`);
+    
+        <!--Summation of even and odd numbers-->
+        var list=[1,2,3,10,5,24];
+        var esum=osum=0;
+        list.map(function(value){
+            if(value%2==0){
+                esum+=value;
+            }
+            else{
+                osum+=value;
+            }
+        })
+        document.write(`Summation of even count:${esum}<br>`);
+        document.write(`Summation of even count:${osum}<br>`);
+        
+        <!--Summation of array elements(Total)-->
+        var list=[1,2,3,10,5,24];
+        var res=list.reduce(function(sum,value){
+            return sum+value;
+        });
+        document.write(`Total sum=${res}<br>`);
+        
+        <!--Summation of even number elements(EVEN SUM)-->
+        var list=[1,2,3,10,5,24];
+        var res=list.filter(function(value){
+            return value%2==0;
+        }).reduce(function(esum,value){
+            return esum+value;
+        });
+        document.write(`Even numbers addition:${res}<br>`);
+    
+        <!--Summation of odd number elements(ODD SUM)-->
+        var list=[1,2,3,10,5,24];
+        var res=list.filter(function(value){
+            return value%2!==0;
+        }).reduce(function(osum,value){
+            return osum+value;
+        });
+        document.write(`Odd numbers addition:${res}<br>`);
+    
+        <!--Task of international numbers-->
+        var number="(1)235413813639";
+        var arr=[];
+        for(var value of number){
+            arr.push(value);
+        }
+        var index;
+        for(var item of number){
+            if(item%2==0){
+                index=arr.indexOf(item);
+                arr.splice(index,0,"-");
+            }
+        }
+        var str="";
+        for(var value of arr){
+            str+=value;
+        }
+        document.write(`Mobile No:${str.bold().fontcolor("maroon").fontsize("20")}`);
+        
+    
+    
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

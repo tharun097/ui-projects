@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        a{
+            text-decoration: none;
+            color:darkgray;
+        }
+        #drop{
+            width:110px;
+        }
+    </style>
+</head>
+<body class="container-fluid w-50 mt-2 bg-danger">
+    <div class="input-group">
+        <select name="dropdown" id="drop" class="input-group-text">
+            <option>All</option>
+            <option>Mobiles</option>
+            <option>Laptops</option>
+            <option>Online clothing</option>
+        </select>
+        <input type="text" class="form-control" placeholder="Search Amazon.in" name="Amazon" list="options">
+        <datalist id="options">
+            <option>Vivo y91</option>
+            <option>Samsung G5 promax</option>
+            <option value="RG">Redmi Note5</option>
+            <option value="hp5">HP Company</option>
+        </datalist>
+        <a href="https://www.amazon.in"><button class="btn btn-warning input-group-text"><span class="bi bi-search"></span></button></a>
+    </div>
+    <div class="container-fluid  p-4 m-4">
+        <a href="./Amazon.html"><p align="center"><span class="bi bi-upload"></span> Reload the page</p></a>
+    </div>
+</body>
+</html>

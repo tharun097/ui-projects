@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script type="text/javascript">
+        function VerifyEmail(){
+            var email = document.getElementById("txtEmail").value;
+            var emailError = document.getElementById("emailError");
+            var atPos = email.indexOf("@");
+            var dotPos = email.lastIndexOf(".");
+            if( (atPos<2) || (dotPos-atPos)<4) {
+                emailError.innerHTML = "Invalid Email".fontcolor('red');
+            } else {
+                emailError.innerHTML  = "";
+            }
+        }
+        function UserName(){
+            var username=document.getElementById("user").value;
+            document.getElementById("user").value = username.toUpperCase();
+        }
+        function PassCheck(){
+            var password=document.getElementById("pass").value;
+            var error=document.getElementById("passerror");
+            if((password.charCodeAt(0)>=65) && (password.charCodeAt(0)<=90) && (password.length>=8))
+            {
+                error.innerHTML="Strong Password".fontcolor("green");
+            }
+            else{
+                if((password.length==4) && (password.charCodeAt(0)>=65) && (password.charCodeAt(0)<=90))
+                {
+                    error.innerHTML="Weak Password".fontcolor("gold");
+                }
+                else{
+                    error.innerHTML="very weak password".fontcolor("red");
+                }
+            }
+        }
+
+        function BoldClick(){
+            document.getElementById("sent").innerHTML="Welcome".bold().fontsize(10).fontcolor("green");
+        }
+        function ItalicClick(){
+            document.getElementById("sent").innerHTML="Welcome".italics().fontsize(10).fontcolor("green").toLowerCase();
+        }
+        function StrikeClick(){
+            document.getElementById("sent").innerHTML="Welcome".strike().fontsize(10).fontcolor("green").toUpperCase();
+        }
+
+        function VerifySkype(){
+            var skype = document.getElementById("txtSkype").value;
+            var skypeError = document.getElementById("skypeError");
+            if(skype.endsWith("outlook.com")){
+                skypeError.innerHTML = "";
+            } else {
+                skypeError.innerHTML = "Invalid Skype ID".fontcolor('red');
+            }
+        }
+
+        function VerifyCard(){
+            var card=document.getElementById("txtCard").value;
+            var imgcard=document.getElementById("imgCard");
+            if(card.startsWidth=="4455")
+            {
+                imgcard.src="../public/images/ad7.jpg";
+            }
+            else{
+                imgcard.src="../public/images/ad8.jpg";
+            }
+        }
+
+        var viewUrl = "https://www.youtube.com/watch?v=70oRSJ4cBPA";
+        var videocode=viewUrl.slice(viewUrl.indexOf("=")+1);
+        var url=viewUrl.substring(0,viewUrl.indexOf("=")).fontsize(5).italics() ;
+        document.write(`
+          URL:${url}<br>
+          VideoCode:${videocode}      
+        `)
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>Your Email</dt>
+        <dd><input type="text" id="txtEmail" onblur="VerifyEmail()"></dd>
+        <dd id="emailError"></dd>
+    </dl>
+    <dl>
+        <dt>Username</dt>
+        <dd><input type="text" id="user" onblur="UserName()"></dd>
+    </dl>
+    <dl>
+        <dt>Password</dt>
+        <dd><input type="password" id="pass" onblur="PassCheck()"><span class="bi bi-eye-slash-fill"></span></dd>
+        <dd id="passerror"></dd>
+    </dl>
+    <dl>
+        <button onclick="BoldClick()">B</button>
+        <button onclick="ItalicClick()">I</button>
+        <button onclick="StrikeClick()">S</button>
+        <dd id="sent"></dd>
+    </dl>
+    <dt>Skype_ID</dt>
+    <dd><input type="text" onblur="VerifySkype()" id="txtSkype"></dd>
+    <dd id="skypeError"></dd>
+    <dt>Your Card Number</dt>
+        <dd>
+            <input onblur="VerifyCard()" type="text" id="txtCard"> <img id="imgCard" width="50" height="18">
+        </dd>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<script>
+    class Employee{
+        emp_name;
+        emp_role;
+        emp_age;
+        Print(){
+            document.write(`${this.emp_name} (${this.emp_age}) - ${this.emp_role}=>Employee_ID:`);
+        }
+    }
+    class Admin extends Employee{
+        emp_name="B Tharun Kumar Reddy";
+        emp_role="Admin";
+        emp_age=parseInt("21");
+        emp_id="19cf25343";
+        Print(){
+            super.Print();
+            document.write(`${this.emp_id}`);
+        }
+    }
+    class Manager extends Employee{
+        emp_name="B Tharun Kumar Reddy";
+        emp_role="Manager";
+        emp_age=parseInt("30");
+        emp_id="19mgr34322";
+        Print(){
+            super.Print();
+            document.write(`${this.emp_id}`);
+        }
+    }
+    class RMG extends Employee{
+        emp_name="B Tharun Kumar Reddy";
+        emp_role="RMG";
+        emp_age=parseInt("25");
+        emp_id="19rmg25113";
+        Print(){
+            super.Print();
+            document.write(`${this.emp_id}`);
+        }
+    }
+    class HR extends Employee{
+        emp_name="B Tharun Kumar Reddy";
+        emp_role="HRM";
+        emp_age=parseInt("23");
+        emp_id="19hrm25003";
+        Print(){
+            super.Print();
+            document.write(`${this.emp_id}`);
+        }
+    }
+
+    let obj=new Array(new Employee,new Admin,new Manager,new RMG,new HR);
+    var role=prompt("Enter the designation you want");
+    for(var emp of obj){
+        if(emp.emp_role===role){
+            emp.Print();
+        }
+    }
+</script>

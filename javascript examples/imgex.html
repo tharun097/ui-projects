@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script>
+        function Toggle(){
+            var button=document.querySelector("button");
+            var pic=document.querySelector("img");
+            button.className=(button.className=="bi bi-eye-fill btn btn-info m-4")?"bi bi-eye-slash btn btn-info m-4":"bi bi-eye-fill btn btn-info m-4";
+            button.innerHTML=(button.innerHTML=="Hide")?"Show":"Hide";
+            pic.style.display=(pic.style.display=="none")?"block":"none";
+        }
+    </script>
+</head>
+<body>
+    <button onclick="Toggle()" class="bi bi-eye-fill btn btn-info m-4"> Show </button>
+    <div>
+        <img src="../public/images/trailpics.jpg" style="display:none;margin-left:500px;border:1px solid black;" width="650" height="650"  id="pic">
+    </div>
+</body>
+</html>

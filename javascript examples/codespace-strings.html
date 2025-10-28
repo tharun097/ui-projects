@@ -1,0 +1,32 @@
+<script>
+    var str="Hello , World !"
+    a=str.length;
+    document.write(a + "<br>");
+    for(var key in str){
+        document.write(`
+           key:${key}---->value-${str[key]}---->type-${typeof(str[key])}<br>
+        `)
+    }
+<!--symbol datatype-->
+    var id=Symbol();
+    var products={
+        [id]:1,
+        Name:prompt("proname"),
+        Price:2000,
+        Duration:5
+    }
+    for(var property in products)
+    {
+        document.write(`${products[property]}<br>`);
+    }
+    document.write(`Product_ID:${products[id]}<br>`);
+<!--undefined datatype-->
+    var name="Tharun";
+    var power="250mh";
+    if(power){
+        document.write(`Name:${name}<br> Power:${power}`)
+    }
+    else{
+        alert("Please include a value for power");
+    }
+</script>

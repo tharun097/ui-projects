@@ -1,0 +1,29 @@
+<script>
+    class Product{
+        Name="Samsung TV";
+        Rating={
+            CustomerRating :{rate:3.5 , count:5600},
+            VendorRating: {
+                DirectVendor:{rate:4.2 , count:3},
+                IndirectVendor:{rate:4.5,count:56}
+            }
+        }
+
+        get DirectVendorRating(){
+            return this.Rating.VendorRating.DirectVendor.rate;
+        }
+
+        set DirectVendorRating(newValue){
+            this.Rating.VendorRating.DirectVendor.rate=newValue;
+        }
+
+    }
+    let val=new Product;
+    val.DirectVendorRating=parseFloat(prompt("Enter value"));
+    if(val.DirectVendorRating<3.0){
+        document.write(`${val.DirectVendorRating}`.fontcolor("red").bold().fontsize("15"));
+    }
+    else{
+        document.write(`${val.DirectVendorRating}`.fontcolor("green").bold().fontsize("20"));
+    }
+</script>

@@ -1,0 +1,44 @@
+<script type="text/javascript">
+    
+    var num=parseInt(prompt("Enter a number"));
+
+    var fact=1;
+
+    if(num<0){
+        document.write("Please enter positive number");
+    }
+    else if(num==1 || num==0){
+        document.write(1);
+    }
+    else{
+        for(var i=1;i<=num;i++){
+            fact=fact*i;
+        }
+        document.write(fact+"<br>");
+    }
+
+
+    function factor(n){
+        if(n==0){
+            return 1;
+        }
+        else{
+            return n*factor(n-1);
+        }
+    }
+    var num=parseInt(prompt("Enter factorial digit"));
+    var res=factor(num);
+    document.write("result="+res+"<br>");
+    
+
+    function table(n,i){
+        if(i>10){
+            return;
+        }
+        else{
+        document.write(n +"*" + i +"=" +(n*i)+"<br>");
+        return table(n,i+1);
+        }
+    }
+    table(parseInt(prompt("Enter a digit")),1);
+</script>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser docx</title>
+    <script>
+        function Submitclick(){
+            var checkboxes=document.getElementsByName("course");
+            for(var i=0;i<checkboxes.length;i++){
+                if(checkboxes[i].checked){
+                    <!--console.log(checkboxes[i].value);-->
+                    document.querySelector("p").innerHTML+=checkboxes[i].value +"<br>";
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <button onclick="Submitclick()">Submit</button>
+    </div>
+    <input type="checkbox" onchange="Submitclick()" name="course" value="Python">Python
+    <input type="checkbox" onchange="Submitclick()" name="course" value="Java">Java
+    <input type="checkbox" onchange="Submitclick()" name="course" value="SQL">SQL
+
+    <p></p>
+</body>
+</html>

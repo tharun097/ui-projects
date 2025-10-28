@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Arguments</title>
+    <script>
+        function InsertClick(obj,e,...product){
+            var [id,title,availability,cities,rating]=product;
+            document.write(`
+               ID:${id}<br>
+               Title:${title}<br>
+               Availabilty:${availability}<br>
+               Cities:${cities.toString()}<br>
+               Rating:${rating.rate}<br>
+               Views:${rating.count}<br>
+               Object ID:${obj.id}<br>
+               X value:${e.clientX+"px"}
+            
+            `);
+        }
+    </script>
+</head>
+<body>
+    <button id="btn" onclick="InsertClick(this,event,1,'TV',true,['Delhi','Hyd'],{rate:4.5,count:1500})">Insert</button>
+</body>
+</html>

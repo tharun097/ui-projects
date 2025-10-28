@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping..</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+       function LoadCategories(){
+        fetch("http://fakestoreapi.com/products/categories")
+        .then(function(res){
+            return res.json();
+        })
+        .then(function(categories){
+             categories.unshift("all");
+                categories.map(function(category){
+                    var option = document.createElement("option");
+                    option.text = category.toUpperCase();
+                    option.value = category;
+                    document.getElementById("lstCategories").appendChild(option);
+            })
+        })
+       }
+    
+       function LoadProducts(url){
+        document.querySelector("main").innerHTML="";
+        fetch(url)
+        .then(function(res){
+            return res.json();
+        })
+        .then(function(products){
+            products.map(function(product){
+                var card=document.createElement("div");
+                card.className="card m-2 p-2";
+                card.style.width="200px";
+                card.innerHTML=`
+                   <img src=${product.image} height="150" class="card-img-top">
+                   <div class="card-header" style="height:140px;overflow:auto;">
+                      <p>${product.title}</p>
+                   </div>
+                   <div class="card-body">
+                    <dl>
+                        <dt>Price</dt>
+                        <dd>${product.price}</dd>
+                        <dt>Rating</dt>
+                        <dd>${product.rating.rate} <span class="bi bi-star-fill text-success"></span> [${product.rating.count}] </dd>
+                    </dl>
+                   </div>
+                   <div class="card-footer">
+                    <button class="btn btn-danger w-100" onclick="AddClick(${product.id})">
+                        <span class="bi bi-cart3"></span>
+                        Add to Cart
+                    </button>
+                `;
+                document.querySelector("main").appendChild(card);
+            })
+        })
+       }
+
+       function CategoryChanged(){
+         var categoryName=document.getElementById("lstCategories").value;
+         if(categoryName=="all"){
+            LoadProducts("http://fakestoreapi.com/products");
+         }
+         else{
+            LoadProducts(`http://fakestoreapi.com/products/category/${categoryName}`);
+         }
+       }
+
+
+       function bodyload(){
+        LoadCategories();
+        LoadProducts("http://fakestoreapi.com/products");
+        GetCount();
+       }
+
+       function NavClick(){
+        LoadProducts("http://fakestoreapi.com/products");
+       }
+
+       var cartItems=[];
+       function GetCount(){
+        document.getElementById("lblCount").innerHTML=cartItems.length;
+       }
+       function AddClick(id){
+        fetch(`http://fakestoreapi.com/products/${id}`)
+        .then(function(res){
+            return res.json();
+        })
+        .then(function(product){
+            cartItems.push(product);
+            alert(`${product.title}\nAdded to Cart`);
+            GetCount();
+        })
+       }
+
+       function ShowCart(){
+        document.querySelector("tbody").innerHTML = "";
+        cartItems.map(function(item){
+            var tr = document.createElement("tr");
+            var tdTitle = document.createElement("td");
+            var tdPrice = document.createElement("td");
+            var tdImage = document.createElement("td");
+
+            tdTitle.innerHTML= item.title;
+            tdPrice.innerHTML = item.price;
+            tdImage.innerHTML = `<img src=${item.image} width="50" height="50">`;
+
+            tr.appendChild(tdTitle);
+            tr.appendChild(tdImage);
+            tr.appendChild(tdPrice);
+
+            document.querySelector("tbody").appendChild(tr);
+        })
+    }
+    </script>
+    <style type="text/css">
+        a{
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body class="container-fluid mt-2" onload="bodyload()">
+    <header class="d-flex justify-content-between bg-dark text-white">
+        <div>
+            <span class="h4">Shopper.</span>
+        </div>
+        <div>
+            <span class="me-2"><a href="javascript:NavClick()">Home</a></span>
+            <span class="me-2">Electronics</span>
+            <span class="me-2">Jewellary</span>
+            <span class="me-2">Men's Clothing</span>
+            <span class="me-2">Women's Clothing</span>
+        </div> 
+        <div>
+            <span class="bi bi-search me-2"></span>
+            <span class="bi bi-person-fill me-2"></span>
+            <button onclick="ShowCart()" data-bs-toggle="modal" data-bs-target="#cart" class="btn btn-light text-warning position-relative">
+                Your Cart <span class="bi bi-cart4"></span>
+                <span class="badge bg-danger rounded rounded-circle text-white position-absolute top-0 left-0" id="lblCount"></span>
+            </button>
+            <div class="modal fade" id="cart">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header text-primary">
+                            <h2>Your Cart Summary</h2>
+                        </div>
+                        <div class="modal-body">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Preview</th>
+                                        <th>Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>       
+    </header>
+    <section class="row mt-3">
+        <nav class="col-2">
+            <label class="form-label fw-bold">Select Category</label>
+           <div>
+             <select onchange="CategoryChanged()" class="form-select" id="lstCategories"></select>
+           </div>
+        </nav>
+        <main class="col-9 d-flex flex-wrap overflow-auto mt-3" style="height: 550px;">
+
+        </main>
+        <aside class="col-1">
+
+        </aside>
+    </section>
+
+
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

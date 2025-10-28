@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Datatype</title>
+    <script type="text/javascript">
+        var company="Tata Consultancy Services Pvt Ltd.";
+        var Mfgd=new Date("2010-07-23 09:55:00");
+        var Exp=new Date();
+
+
+        document.write(`
+           Company:${company}<br>
+           Mfgd:${Mfgd.toLocaleDateString()}-${Mfgd.toLocaleTimeString()} <br>
+           Exp:${Exp}<br>
+        `)
+
+
+        var Name = "Samsung TV";
+        var Price = 45000.44;
+        var Mfd = new Date("2023-01-23 04:20:34.75");
+        var weekdays = ["Sunday","Monday","Tuesday", "Wed","Thu","Fri","Saturday"];
+        var months = ["Januay","Feb","Mar","Apr","May","June","July","August","Sept","Oct","Nov","Dec"];
+   
+        Mfd.setMonth(7);
+        Mfd.setDate(15);
+        Mfd.setFullYear(2022);
+   
+        document.write(`
+          Name=${Name}<br>
+          Price=${Price}<br>
+          Mfd=${weekdays[Mfd.getDay()]} ${Mfd.getDate()}, ${months[Mfd.getMonth()]} ${Mfd.getFullYear()}
+        `);
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

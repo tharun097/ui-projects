@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task3</title>
+    <script type="text/javascript">
+        var topics = ["HTML", "CSS", "Bootstrap", "JavaScript", "NodeJS"];
+        function bodyload(){
+            var ol=document.createElement("ol");
+            var item1=document.createElement("li");
+            var item2=document.createElement("li");
+            var item3=document.createElement("li");
+            item1.innerHTML="HTML";
+            item2.innerHTML="CSS";
+            item3.innerHTML="JSP";
+            ol.appendChild(item1);
+            ol.appendChild(item2);
+            ol.appendChild(item3);
+            document.querySelector("div").appendChild(ol);
+      
+           var ol = document.createElement("ol");
+           topics.map(function(value){
+                var li = document.createElement("li");
+                li.innerHTML = value;
+                ol.appendChild(li);
+           })
+           document.getElementById("li").appendChild(ol);
+        }
+    </script>
+    <style>
+        #li ol{
+            list-style-type: circle;
+        }
+        #li li{
+            background-color: aqua;
+            color: black;
+            width: 100px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body onload="bodyload()">
+    <div>
+
+    </div>
+    <div id="li"></div>
+</body>
+</html>

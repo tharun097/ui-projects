@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX-demo</title>
+    <script>
+        function bodyload(){
+            var time=new Date();
+            document.getElementById("timer").innerHTML=`Page loads at:${time.toLocaleTimeString()}`;
+        }
+        function Getclick(){
+            var http=new XMLHttpRequest();
+            http.open("get","../javascript examples/mobiles.html",true);
+            http.send();
+            http.onreadystatechange=function(){
+                if(http.readyState==4){
+                    var now=new Date();
+                    document.getElementById("innertimer").innerHTML=`Actual data loads time:${now.toLocaleTimeString()}`;
+                    document.getElementById("container").innerHTML=http.responseText;
+                }
+            }
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    
+    <p id="timer"></p>
+    <button onclick="Getclick()">Get Data</button>
+    <p id="innertimer"></p>
+    <div id="container"></div>
+</body>
+</html>

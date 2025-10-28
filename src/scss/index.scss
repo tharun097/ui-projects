@@ -1,0 +1,59 @@
+$border : 1px solid darkgreen;
+$bgColor: rgb(167, 236, 181);
+$shadow : 5px 4px 2px black;
+$color: darkgreen;
+$font : Arial;
+
+.container{
+    border: 2px double violet;
+    text-shadow: 1px 2px 3px black;
+    box-shadow: 2px 3px 3px red;
+    background-color: chartreuse;
+    h2{
+        text-align: center;
+    }
+    p{
+        color: brown;
+        font-size: 10px;
+        font-family: Arial;
+    }
+    li{
+        background-color: black;
+        color: whitesmoke;
+        width: 150px;
+        margin-bottom: 10px;
+    }
+    ol{
+        list-style:circle;
+    }
+}
+.container1{
+    border: $border;
+    background-color: $bgColor;
+    box-shadow: $shadow;
+    color: $color;
+    padding: 5px;
+    font-size: medium;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+fieldset {
+    border: $border;
+    box-shadow: $shadow;
+    background-color: $bgColor;
+    margin-top: 20px;
+    padding: 5px;
+    font-family: $font;
+    color:$color;
+    legend {
+        border:$border;
+        background-color: rgb(11, 11, 11);
+        color: aqua;
+    }
+}
+pre{
+    text-decoration: dotted;
+    line-height: 25px;
+    color: pink;
+    background-color: rgb(136, 135, 222);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}

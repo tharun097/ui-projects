@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>instalogin</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        h2{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        form{
+            justify-content: center;
+            align-items: center;
+        }
+        .bi-facebook{
+            color:rgb(129, 129, 234);
+            font-weight: bold;
+            border-style: dashed;
+        }
+        .fb a{
+            margin-left:80px;
+            text-decoration: none;
+        }
+        .pass{
+            color: rgb(109, 109, 237);
+            text-align: center;
+        }
+        .fb{
+            margin-left: 40px;
+        }
+        .two{
+            text-align: center;
+        }
+        .two span{
+            color: blue;
+        }
+        .head{
+            display:flex;
+            justify-content: space-around;
+        }
+        .form{
+            width: 30%;
+            margin-left:-550px;
+        }
+        .or{
+            text-align: center;
+        }
+        .textbox{
+            margin-left:50px;
+        }
+        .log{
+            justify-content: center;
+            text-align: center;
+            width:380px;
+            margin-left: 30px;
+        }
+        input:required+span{
+            display:block;
+            color: red;
+            margin-left: 30px;
+        }
+        #user:invalid+span{
+            color: red;
+            display: block;
+            margin-left: 30px;
+        }
+        #user:valid+span{
+            display: none;
+        }
+        #pass:valid+span{
+            display: none;
+        }
+        #pass:invalid+span{
+            display: block;
+            color: darkgoldenrod;
+        }
+    </style>
+  </head>
+  <body class="container-fluid mt-4 pt-4">
+    <div class="head">
+        <div>
+            <figure>
+                <img src="images/insta.jpg" width="300" height="500">
+            </figure>
+        </div>
+        <div class="form">
+                <form class="form-control" method="get" action="./interdocxlinks.html">
+                    <h2 align="center" class="mt-4 mb-4 pb-4">Instagram</h2>
+                    <div class="textbox">
+                        <input class="form-control w-75 ms-4 mt-4" type="text" id="user" pattern="[A-Z]{4,5}" placeholder="phone number,username, or email" required><span>username required</span>
+                    </div>
+                    <div class="textbox">
+                        <input class="form-control w-75 ms-4 mt-4" type="password" id="pass" placeholder="Password" pattern="[a-z]{4,15}" required><span>password*</span>
+                    </div>
+                    <div class="log">
+                        <button type="button"  class="btn btn-primary w-75 mt-4">Log in</button>
+                    </div> 
+                    <div class="or">
+                        <p>-------or-------</p>
+                    </div>       
+                    <div class="fb">
+                        <a href="https://www.facebook.com"><span class="bi bi-facebook"></span> Log in with Facebook</a>
+                    </div>
+                    <div class="pass mt-2">
+                        <p>Forgot password?</p>
+                    </div>
+                    <div class="two form-control">
+                        <p>Don't have an account?<span> Sign up</span></p>
+                    </div>
+                </form>
+        </div>
+    </div>
+    
+  </body>
+</html>

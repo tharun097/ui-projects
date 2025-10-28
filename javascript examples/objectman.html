@@ -1,0 +1,32 @@
+<script type="text/javascript">
+    var objs={
+        "Name":`<input type="text">`,
+        "Age":`<input type="number" value="18">`,
+        "Gender":`<div><input type="radio" name="Gender">Male <input type="radio" name="Gender">Female </div>`,
+        "Print":function(){
+            document.write(
+                `
+                Name:${this.Name}<br><br>
+                Age:${this.Age}<br><br>
+                Gender${this.Gender}<br>
+                `
+            )
+        }
+    }
+    Object.keys(objs).map(function(key){
+        document.write(`${key}:${typeof(key)}<br>`);
+    })
+
+    for(var key in objs){
+        document.write(`${key}:${objs[key]}:${typeof(key)}<br>`);
+    }
+
+    document.write(Object.keys(objs).length +"<br>");
+    delete objs.Age;
+    if("Age" in objs){
+        objs.Print();
+    }
+    else{
+        document.write("Age is undefined");
+    }
+</script>

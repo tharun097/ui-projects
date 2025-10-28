@@ -1,0 +1,8 @@
+@for $i from 1 through 6
+{
+    @if ($i%2==0){
+    .box-#{$i}{
+        margin-left:$i*100px;
+    }
+}
+}

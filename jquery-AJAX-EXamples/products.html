@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopper</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+
+        function LoadCategories(){
+            $.ajax({
+                method: 'get',
+                url: 'http://fakestoreapi.com/products/categories',
+                success: (categories)=> {
+                    categories.unshift("all");
+                    categories.map(category=>{
+                        $(`<option value=${category}>${category.toUpperCase()}</option>`).appendTo("#lstCategories");
+                    })
+                }
+            })
+        }
+
+        function LoadProducts(url){
+             $("main").html("");
+             $.ajax({
+                method: 'get',
+                url: url,
+                success: (products=>{
+                    products.map(product=>{
+                        $(`
+                          <div class="card p-2 m-2" style="width:200px">
+                            <img src=${product.image} class="card-img-top" height="130">
+                            <div class="card-header overflow-auto" style="height:130px">
+                                ${product.title}
+                            </div>
+                            <div class="card-body">
+                                Price : ${product.price} <br>
+                                Rating: ${product.rating.rate}
+                            </div>
+                            <div class="card-footer">
+                                <button id="btnAdd" value=${product.id} class="btn btn-danger w-100"> <span class="bi bi-cart3"></span> Add to Cart</button>
+                            </div>
+                          </div>
+                        `).appendTo("main");
+                    })
+                })
+             })
+        }
+
+
+
+         $(()=>{
+
+                LoadCategories();
+                LoadProducts('http://fakestoreapi.com/products');
+
+                $("#lstCategories").change(()=>{
+                     if($("#lstCategories").val()=="all") {
+                         LoadProducts('http://fakestoreapi.com/products');
+                     } else {
+                        LoadProducts(`http://fakestoreapi.com/products/category/${$("#lstCategories").val()}`);
+                     }
+                })
+
+               $(document).on('click','#btnAdd',(e)=>{
+                alert(`Add clicked:${e.target.value}`);
+               })
+
+         })
+    </script>
+</head>
+<body class="container-fluid">
+    <header class="p-2 text-center bg-dark text-white">
+        <span class="h3"> <span class="bi bi-cart4"></span> Shopper</span>
+    </header>
+    <section class="row mt-2">
+        <nav class="col-2">
+            <label class="form-label fw-bold">Select Category</label>
+            <select class="form-select" id="lstCategories">
+
+            </select>
+        </nav>
+        <main class="d-flex flex-wrap col-10 overflow-auto" style="height: 500px;">
+
+        </main>
+    </section>
+</body>
+</html>

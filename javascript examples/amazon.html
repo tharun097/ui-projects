@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon login</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        var userDetails={
+            "Email": "192g1a0509@gmail.com",
+            "Mobile": "+919876543211",
+            "Password": "ursenemy@123"
+        };
+        var flag="";
+        function Verifyuser(){
+            var val=document.getElementById("val").value;
+            var user=document.getElementById("userContainer");
+            var pwd=document.getElementById("pwdContainer");
+            if(val===userDetails.Email){
+                flag = `Login success with your Email - Verification Code sent to email ${val}`;
+                user.style.display="none";
+                pwd.style.display="block";
+            }
+            else if(val===userDetails.Mobile){
+                flag=`Login success with your mobile number - Verification code sent to registered mobile number ${val}`;
+                user.style.display="none";
+                pwd.style.display="block";
+            }
+            else{
+                document.getElementById("userError").innerHTML=`${val} not available`.fontcolor('red');
+            }
+        }
+
+        function LoginClick(){
+            var pass=document.getElementById("pwd").value;
+            var pass2=document.getElementById("pwd1").value;
+            if((pass===userDetails.Password) && (pass===pass2)){
+                document.write(`<h2>${flag}</h2>`);
+            }
+            else if(pass===pass2){
+                alert(`${pass} was not matched to ${pass2}`);
+            }
+            else{
+                alert(`${pass} is incorrect`);
+            }
+        }
+    </script>
+</head>
+<body class="d-flex justify-content-center align-items-center " style="height: 100vh;">
+    
+        <div>
+            <div id="userContainer">
+                <dt>
+                    Email or Mobile phone number
+                </dt>
+                <dd><input type="text" class="mt-2 form-control w-100" id="val"></dd>
+                <div id="userError"></div>
+                <button class="btn btn-warning w-100" onclick="Verifyuser()">Continue</button>
+            </div>
+    
+            <div id="pwdContainer" style="display: none;">
+                <dt>Enter password</dt>
+                <dd><input type="password" id="pwd" class="form-control w-100" required></dd>
+                <dt>Re-enter password</dt>
+                <dd><input type="password" id="pwd1" class="form-control w-100" required></dd>
+                <div class="mt-3">
+                    <button class="btn btn-warning w-100" onclick="LoginClick()">Login</button>
+                </div>
+            </div>
+        </div>
+    
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Images</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        function bodyload(){
+            var images=document.getElementsByTagName("img");
+            <!--document.write(`${images.length}#4:${typeof(images)}#object`);-->
+
+            <!--Method 1:for(var img=0;img<images.length;img++){ console.log(`${images[img].src}`);}-->
+
+            for(var pic of images){
+                console.log(`${pic.src}<br>`);
+            }
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <h2>HTML Collections:Images</h2>
+    <img src="../public/images/Baby.jpg" width="200" height="200" title="Babe"><span class="bi bi-heart-arrow" style="color: red;font-size:40px;"></span>
+    <img src="../public/images/SailuIMG.jpg" width="200" height="200" title="Babe"><span class="bi bi-heart-arrow" style="color: red;font-size:40px;"></span>
+    <img src="../public/images/bag.jpg" width="200" height="200" title="Babe"><span class="bi bi-heart-arrow" style="color: red;font-size:40px;"></span>
+    <img src="../public/images/trailpics.jpg" width="200" height="200" title="Babe">
+</body>
+</html>

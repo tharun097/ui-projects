@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <script type="text/javascript">
+        var courses=["HTML","CSS","BootStrap","Python","NodeJS","Saas","JavaScript"];
+        var options=["course1","course2","course3","course4","course6","course7","course8"];
+        function Bodyload(){
+            var header=document.createElement("thead");
+            var hr=document.createElement("tr");
+            options.map(function(value){
+                var info=document.createElement("th");
+                info.innerHTML=value;
+                hr.appendChild(info);
+            })
+            header.appendChild(hr);
+            document.querySelector("table").appendChild(header);
+            var body=document.createElement("tbody");
+            var tr=document.createElement("tr");
+            courses.map(function(value){
+                var data=document.createElement("td");
+                data.innerHTML=value;
+                data.align="center";
+                tr.appendChild(data);
+            })
+            body.appendChild(tr);
+            document.querySelector("table").appendChild(body);
+
+            var ol=document.createElement("ol");
+            courses.map(function(value){
+                var link=document.createElement("a");
+                link.href="home.html";
+                var opt=document.createElement("li");
+                opt.innerHTML=value;
+                link.appendChild(opt);
+                ol.appendChild(link);
+            })
+            document.getElementById("div").appendChild(ol);
+        }
+    </script>
+    <style>
+       li{
+        list-style: none;
+       }
+    </style>
+</head>
+<body onload="Bodyload()">
+    <form class="form-control">
+        <table border="1" width="100%" height="100" class="table  table-bordered">
+
+        </table>
+    </form>
+    <div id="div">
+
+    </div>
+    <div>
+
+    </div>
+</body>
+</html>

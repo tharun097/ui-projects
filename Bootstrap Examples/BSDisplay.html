@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        ol{
+            list-style: none;
+        }
+        @media screen and (orientation:landscape) {
+            ol{
+                display: flex;
+            }
+            li{
+                background-color: darkcyan;
+                color: white;
+                width: 130px;
+                font-size: 18px;
+                margin-right: 10px;
+                text-align: center;
+            }
+        }
+        @media screen and (orientation:portrait){
+            ol{
+                display:block;
+            }
+            li{
+                background-color: darkcyan;
+                color: white;
+                width: 130px;
+                font-size: 18px;
+                display: block;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="container-fluid mt-4">
+    <ol>
+        <li>Home</li>
+        <li>Blog</li>
+        <li>Pages</li>
+        <li>Contact</li>
+        <li>Email US</li>
+    </ol>
+    <input type="date" class="form-control w-25">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

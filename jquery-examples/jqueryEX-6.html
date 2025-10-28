@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EX-6</title>
+    <script>
+        function GetPosition(e){
+            if((e.clientX>=85 && e.clientX<=88) &&  (e.clientY>=185 && e.clientY<=188))
+            {
+                document.querySelector("p").innerHTML= "Shoe Cost : &#8377; 300/-";
+            }
+            else{
+                document.querySelector("p").innerHTML = "You clicked on image";
+            }
+            if(e.ctrlKey){
+                window.open("../public/images/trailpics.jpg","Shoes","width=300 height=400");
+            }
+        }
+    </script>
+</head>
+<body>
+    <img onclick="GetPosition(event)" src="../public/images/trailpics.jpg" width="300" height="300">
+    <p></p>
+</body>
+</html>

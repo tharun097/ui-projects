@@ -1,0 +1,42 @@
+<script>
+    var fun1=(a,b)=>{
+        document.write(`Addition of ${a} and ${b}:`);
+        return a+b;
+    };
+
+    var fun2=()=>document.write("No params"+"<br>");
+
+    var fun3=uname=>document.write(`Hello!${uname}<br>`);
+
+    var proname=url=>{
+        confirm("Data fetching...");
+        fetch(url)
+        .then(res=>res.json())
+        .then(products=>{
+            products.map(product=>{
+                document.write(product.id+"."+product.title+"=>"+product.category+"-"+"<b>&#8377;</b>"+product.price+"<br>");
+            })
+        })
+    }
+
+
+    fun3("Tharun");
+    document.write(`${fun1(12,3)}<br>`);
+    fun2();
+    
+
+
+    function FetchData(url,success,failure){
+        if(url==="http://fakestoreapi.com"){
+            success();
+        } else {
+            failure();
+        }
+     }
+     FetchData(prompt("Enter Url"), ()=>{
+        document.write("Data Fetched Successfully..");
+        proname("http://fakestoreapi.com/products");
+     },()=>{
+        document.write("Invalid Url : Unable to Fetch Data");
+     })
+</script>

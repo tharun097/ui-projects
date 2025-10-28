@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>prompt()</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function Saveclick(){
+            str=prompt("Are you sure:Y/N?");
+            if(str==null){
+                document.getElementById("par").innerHTML="String not entered";
+                alert("input cancelled");
+            }
+            else if(str==""){
+                alert("provide a name");
+            }
+            else{
+                document.querySelector("p").innerText="Hello\t"  +str;
+            }
+        }
+        function CancelClick(){
+            str=prompt("input cancel");
+            if(str==null){
+            document.querySelector("p").innerHTML("Input Cancelled");
+            }
+            else{
+                document.querySelector("#par").innerHTML="Hello\n" +str;
+            }
+        }
+    </script>
+</head>
+<body class="container-fluid mt-4">
+    <button onclick="Saveclick()" class="btn btn-success">Save</button>
+    <button onclick="CancelClick()" class="btn btn-danger">Cancel</button>
+    <p></p>
+    <p id="par"></p>
+
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

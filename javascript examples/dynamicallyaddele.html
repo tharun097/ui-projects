@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Elements</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function Bodyload(){
+            var head=document.createElement("h1");
+            head.innerText="Shopper.";
+            head.style.margin="10px";
+            document.querySelector("header").appendChild(head);
+
+            var btn=document.createElement("button");
+            btn.innerHTML="Save";
+            btn.className="btn btn-info";
+            document.querySelector("nav").appendChild(btn);
+
+            var input=document.createElement("input");
+            input.type="button";
+            input.value="Reset";
+            input.className="btn btn-warning";
+            document.querySelector("nav").appendChild(input);
+
+            var input=document.createElement("input");
+            input.type="button";
+            input.value="Delete";
+            input.className="btn btn-danger";
+            document.querySelector("nav").appendChild(input);
+
+            document.querySelector("nav").className="btn-group";
+
+            var iframe=document.createElement("iframe");
+            iframe.src="../public/images/bag.jpg";
+            iframe.style.width="700px";
+            iframe.style.height="650px";
+            document.querySelector("main").style.margin="10px";
+            document.querySelector("main").appendChild(iframe);
+
+
+            var datarow=document.createElement("tr");
+            var item1=document.createElement("td");
+            var item2=document.createElement("td");
+            var item3=document.createElement("td");
+            item1.innerHTML="Fujistu 6G Bag";
+            item2.innerHTML="Brown shade";
+            item3.innerHTML="4783.90";
+            datarow.appendChild(item1);
+            datarow.appendChild(item2);
+            datarow.appendChild(item3);
+            document.querySelector("tbody").appendChild(datarow);
+        }
+    </script>
+</head>
+<body onload="Bodyload()">
+    <header>
+        
+    </header>
+    <nav></nav>
+    <main></main>
+    <table border="1" class="container" width="600" height="500">
+        <thead>
+            <tr>
+                <th>Brand Name</th>
+                <th>Color</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+</body>
+</html>

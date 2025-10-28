@@ -1,0 +1,29 @@
+<script>
+    var usernamee=prompt("Enter username");
+    var role=prompt("Enter your role","CEO|Manager|Admin");
+    var productname=prompt("Enter your product name");
+
+    class product{
+        productID=1;
+        _productname;
+        
+        get ProductName(){
+            return this._productname;
+        }
+
+        set ProductName(title){
+            if(role=="Admin"||role=="Manager"||role=="CEO"){
+                this._productname=title;
+            }
+        }
+    }
+
+    let val=new product;
+    val.ProductName=productname;
+    if(val.ProductName){
+        document.write(`ID=${val.productID}<br>Name=${val._productname}`);
+    }
+    else{
+        document.write(`Invalid username`.fontcolor('red').fontsize("20"));
+    }
+</script>

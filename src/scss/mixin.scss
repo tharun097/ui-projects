@@ -1,0 +1,20 @@
+$theme:rgb(110, 124, 110);
+
+@mixin SetTheme($color,$bgColor,$borderColor){
+    .container {
+        border:2px solid $borderColor;
+        padding: 10px;
+        font-family: Arial;
+        color:$color;
+        background-color: $bgColor;
+    }
+}
+
+@if $theme==green{
+    @include SetTheme(darkgreen, green ,  lightgreen);
+}
+@else if $theme==red {
+    @include SetTheme(darkred, red , #ffcccc );
+} @else {
+    @include SetTheme(black, gray , lightgray );
+}

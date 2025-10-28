@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using jquery event listener</title>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        function bodyload(){
+            document.getElementById("btn").addEventListener("click",(event)=>{
+                document.write(`
+                ${event.target.id}<br>
+                ${event.target.className}<br>
+                ${event.clientX}<br>
+                ${event.clientY}<br>
+                ${event.target.name}<br>
+                ${event.ctrlKey}<br>
+                ${event.altKey}
+                
+                `);
+            });
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <button id="btn" class="btn btn-block" name="button">Insert</button>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<script type="text/javascript">
+    var objects={
+        "Name":"Tharun",
+        "ID":"192G1A0509",
+        "Caste":"Reddy's",
+        "Age":21,
+        "contact":7993663637n,
+        "Device": "TV",
+        "Price": 45000.44,
+        "Stock": true,
+        "Cities": ["Delhi", "Hyd"],
+        "Rating": { "Rate": 4.2, "Count": 4500 }
+    }
+    objects.Price=50000.57;
+    document.write(`
+        Name ->${objects.Name}:${typeof(objects.Name)}<br>
+        Reg.ID ->${objects.ID}<br>
+        Caste ->${objects.Caste}<br>
+        Age ->${objects.Age}:${typeof(objects.Age)}<br>
+        Contact ->${objects.contact}:${typeof(objects.contact)}<br>
+        Device ->${objects.Device}<br>
+        Price ->${objects.Price}<br>
+        Stock ->${objects.Stock}:${typeof(objects.Stock)}<br>
+        Cities ->${objects.Cities.join("/")}<br>
+        Rating ->[${objects.Rating.Rate}]:${objects.Rating.Count}
+    `);
+</script>

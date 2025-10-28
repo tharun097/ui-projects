@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query String Method</title>
+    <script type="text/javascript">
+        function LocationClick(){
+            str=location.search;
+            document.querySelector("p").innerHTML="You're searching for:"+str.substring(str.indexOf("=")+1);
+        }
+    </script>
+</head>
+<body onload="LocationClick()">
+    <p></p>
+</body>
+</html>

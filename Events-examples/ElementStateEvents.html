@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function ShowMsg(){
+            document.getElementById("msg").innerHTML = "Name in Block Letters".fontcolor('red');
+        }
+        function ChangeCase(){
+            var username = document.getElementById("UserName").value;
+            document.getElementById("UserName").value = username.toUpperCase();
+            document.getElementById("msg").innerHTML = "";
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>User Name</dt>
+        <dd><input type="text" id="UserName" onfocus="ShowMsg()" onblur="ChangeCase()"></dd>
+        <dd id="msg"></dd>
+    </dl>
+</body>
+</html>

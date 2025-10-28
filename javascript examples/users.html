@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserNames</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function Verifyuser(){
+            var username=document.getElementById("userid").value;
+            fetch("../data/users.json")
+            .then(function(res){
+                return res.json();
+            })
+            .then(function(users){
+                for(var user of users){
+                    if(username===user.userName){
+                        document.getElementById("lblStatus").innerHTML="Username exists-Try another".fontcolor('red');
+                        document.getElementById("userid").style.border="2px solid red";
+                        break;
+                    }
+                    else{
+                        document.getElementById("lblStatus").innerHTML="Username Available".fontcolor('green');
+                        document.getElementById("userid").style.border="2px solid green";
+                    }
+                }
+            })
+        }
+    </script>
+</head>
+<body class="container-fluid">
+    <div class="m-4 p-4">
+        <dl>
+            <dt>USERNAME</dt>
+            <dd class="mt-3">
+                <input type="text" class="form-control w-25" placeholder="Enter Valid Username" id="userid" onkeyup="Verifyuser()">
+            </dd>
+            <dd id="lblStatus"></dd>
+        </dl>
+    </div>
+</body>
+</html>

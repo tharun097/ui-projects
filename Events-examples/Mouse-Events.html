@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Events</title>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        function GetDetails(txt){
+            document.querySelector("p").innerHTML=txt;
+        }
+        function Empty(){
+            document.querySelector("p").innerHTML="";
+        }
+        function ChangeImage(){
+            document.getElementById("fashion").src = "../public/images/ad2.jpg";
+        }
+        function ResetImage(){
+            document.getElementById("fashion").src = "../public/images/ad6.jpg";
+        }
+
+        $(()=>{
+            $("img").dblclick((e)=>{
+               var unicode=e.target.id;
+               switch(unicode){
+                case "img1":
+                   window.open("../public/images/ad1.jpg","Picture1","width=300 height=300");
+                   break;
+                case "img2":
+                   window.open("../public/images/ad2.jpg","Picture2","width=300 height=300");
+                   break;
+                case "img3":
+                   window.open("../public/images/ad3.jpg","Picture3","width=300 height=300");
+                   break;
+                case "img4":
+                   window.open("../public/images/ad4.jpg","Picture3","width=300 height=300");
+                   break;
+                case "img5":
+                   window.open("../public/images/ad5.jpg","Picture3","width=300 height=300");
+                   break;
+               } 
+            })
+        })
+    </script>
+</head>
+<body>
+    <div>
+        <img id="fashion" onmousedown="ChangeImage()" onmouseup="ResetImage()" src="../public/images/ad6.jpg" width="200" height="300">
+    </div>
+    <marquee scrollamount="15" onmouseover="this.stop()" onmouseout="this.start()">
+        <img id="img1" onmouseover="GetDetails('Get it 40% OFF')" onmouseout="Empty()" src="../public/images/ad1.jpg" width="200" height="200">
+        <img id="img2" onmouseover="GetDetails('Get it 10% OFF')" onmouseout="Empty()" src="../public/images/ad2.jpg" width="200" height="200">
+        <img id="img3" onmouseover="GetDetails('Get it 50% OFF')" onmouseout="Empty()" src="../public/images/ad3.jpg" width="200" height="200">
+        <img id="img4" onmouseover="GetDetails('Get it 80% OFF')" onmouseout="Empty()" src="../public/images/ad4.jpg" width="200" height="200">
+        <img id="img5" onmouseover="GetDetails('Get it 20% OFF')" onmouseout="Empty()" src="../public/images/ad5.jpg" width="200" height="200">
+    </marquee>
+    <p align="center" style="color:brown"></p>
+</body>
+</html>

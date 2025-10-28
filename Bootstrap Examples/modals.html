@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modals</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+</head>
+<body>
+    <div>
+        <button class="btn btn-success m-4" data-bs-toggle="modal" data-bs-target="#M1"><span class="bi bi-cloud-check"></span><span>Verify Captcha</span></button>
+        <button class="btn btn-success m-4" data-bs-toggle="modal" data-bs-target="#M2"><span class="bi bi-clipboard-check"></span><span>Progress Data</span></button>
+    </div>
+    <div class="modal fade" id="M1">
+        <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h1><span class="bi bi-person-fill"></span><span>User Login</span></h1>
+                </div>
+                <div class="modal-body">
+                    <dl>
+                        <dt>Username</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                        <dt>Password</dt>
+                        <dd><input type="password" class="form-control w-75" required></dd>
+                        <dt>Date of Birth and Time</dt>
+                        <dd><input type="datetime-local" class="form-control w-75"></dd>
+                        <dt>Upload File</dt>
+                        <dd><input type="file" name="image" accept=".jpg , .png"  multiple class="form-control-file w-75"></dd>
+                        <dt>City</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                        <dt>Date of Birth and Time</dt>
+                        <dd><input type="datetime-local" class="form-control w-75"></dd>
+                        <dt>Upload File</dt>
+                        <dd><input type="file" name="image" accept=".jpg , .png"  multiple class="form-control-file w-75"></dd>
+                        <dt>City</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                        <dt>Date of Birth and Time</dt>
+                        <dd><input type="datetime-local" class="form-control w-75"></dd>
+                        <dt>Upload File</dt>
+                        <dd><input type="file" name="image" accept=".jpg , .png"  multiple class="form-control-file w-75"></dd>
+                        <dt>City</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary">Login</button>
+                    <button class="btn btn-danger">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="M2">
+        <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h1><span class="bi bi-person-fill"></span><span>User Login</span></h1>
+                </div>
+                <div class="modal-body">
+                    <dl>
+                        <dt>Username</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                        <dt>Password</dt>
+                        <dd><input type="password" class="form-control w-75" required></dd>
+                        <dt class="text-decoration-underline">Date of Birth and Time</dt>
+                        <dd><input type="datetime-local" class="form-control w-75"></dd>
+                        <dt>Upload File</dt>
+                        <dd><input type="file" name="image" accept=".jpg , .png"  multiple class="form-control-file w-75"></dd>
+                        <dt>City</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                        <dt>Date of Birth and Time</dt>
+                        <dd><input type="datetime-local" class="form-control w-75"></dd>
+                        <dt>Upload File</dt>
+                        <dd><input type="file" name="image" accept=".jpg , .png"  multiple class="form-control-file w-75"></dd>
+                        <dt>City</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                        <dt>Date of Birth and Time</dt>
+                        <dd><input type="datetime-local" class="form-control w-75"></dd>
+                        <dt>Upload File</dt>
+                        <dd><input type="file" name="image" accept=".jpg , .png"  multiple class="form-control-file w-75"></dd>
+                        <dt>City</dt>
+                        <dd><input type="text" class="form-control w-75"></dd>
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary">Login</button>
+                    <button class="btn btn-danger">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--We can access multiple modals using their reference ids-->
+
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

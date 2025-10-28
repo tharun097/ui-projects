@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        .image{
+            background-image: url("../public/images/BTR.jpg");
+            width: 400px;
+            height: 500px;
+            background-size: cover;
+            border: 5px solid navy;
+            overflow: hidden;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 100px;
+        }
+        .image:hover{
+            background-image: url("../public/images/bag.jpg");
+            background-size: cover;
+            background-position: center center;
+            transition-duration: 1s;
+        }
+        .image:hover .icons{
+            margin-top: 430px;
+            transition-duration: 2s;
+        }
+        button{
+            background-color: darkcyan;
+            color: white;
+            font-size: 25px;
+            border-radius:15px;
+            margin-left: 15px;
+        }
+        .icons{
+            display: flex;
+            justify-content: center;
+            align-items:end;
+            margin-top: 550px;
+        }
+    </style>
+</head>
+<body>
+    <div class="image">
+        <div class="icons"> 
+            <button><span class="bi bi-eye"></span></button>
+            <button><span class="bi bi-cart3"></span></button>
+            <button><span class="bi bi-share"></span></button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p:first-child{
+            background-color: black;
+            color: white;
+        }
+        p:last-child{
+            color: chartreuse;
+        }
+        p:nth-child(even){
+            color: black;
+            font-weight: bolder;
+        }
+        p:nth-child(odd){
+            color: red;
+            font-weight: bolder;
+        }
+        p:nth-child(6){
+           font-family: fantasy;
+        }
+        p:nth-of-type(2n){
+            font-style: italic;
+        }
+        p:nth-of-type(2n+1){
+            color:grey;
+        }
+        p:nth-last-of-type(3n){
+            background-color: brown;
+        }
+        p:nth-last-of-type(2n+1){
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <p>para1</p>
+    <p>para1</p>
+    <p>para1</p>
+    <p>para1</p>
+    <p>para1</p>
+    <p>para1</p>
+</body>
+</html>

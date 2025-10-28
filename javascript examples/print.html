@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket-:Printout</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style media="print">
+        .btn{
+            display: none;
+        }
+    </style>
+    <script type="text/javascript" src="../src/scripts/print.js">
+        
+    </script>
+</head>
+<body class="container mt-4">
+    <div class=" justify-content-center align-items-end position-relative" style="height:200px;">
+        <h1 class="fw-bold fst-italic text-center text-capitalize">Ticket Check<span class="bi bi-ticket-perforated-fill text-success"></span></h1>
+        <button onclick="newFunction()" class="btn btn-danger position-absolute bottom-0 right-0">Print</button>
+    </div>
+</body>
+</html>

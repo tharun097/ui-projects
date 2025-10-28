@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console MEthods</title>
+    <script type="text/javascript">
+        function DeleteClick(){
+            console.warn("You've clicked delete button");
+            flg=confirm("Are you sure?\n Confirm");
+            if(flg==true){
+                console.info("You've chosen confirm option");
+                document.write("<i>Record deleted Successfully</i>");
+            }else{
+                console.error("Cancelled by you");
+                alert("You was cancelled");
+                console.log(2+2);
+            }
+        }
+    </script>
+</head>
+<body>
+    <button onclick="DeleteClick()">Delete</button>
+    <p></p>
+</body>
+</html>

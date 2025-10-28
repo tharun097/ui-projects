@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :lang(en-fr),:lang(en-US){
+            background-color: aqua;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            width:400px;
+        }
+        :lang(en-Korean){
+            color: grey;
+            background-color: burlywood;
+            width:400px;
+        }
+        *{
+            background-color:palevioletred;
+        }
+        dt{
+            font-size: 20px;
+            font-weight: bold;
+            margin: 30px 0px 0px 0px;
+        }
+        dl{
+            display: grid;
+            grid-template-columns: 6fr 6fr;
+        }
+        dd{
+            margin: 0px 0px 150px 0px;
+        }
+        fieldset{
+            border-bottom: none;
+            border-left: none;
+            border-right: none;
+            border-top: 2px double black;
+            margin-left: -25px;
+        }
+    </style>
+</head>
+<body>
+    <dl>
+        <dt><fieldset>
+            <legend>Language:English</legend>
+        </fieldset></dt>
+        <dd lang="en-US">
+            <h1>Hello , World !</h1>
+        </dd>
+        <dt><fieldset>
+            <legend>Language:Korean</legend>
+        </fieldset></dt>
+        <dd lang="en-Korean">
+            <h1>안녕하세요, 세계!</h1>
+        </dd>
+        <dt><fieldset>
+            <legend>Language:French</legend>
+        </fieldset></dt>
+        <dd lang="en-fr">
+            <h1>Bonjour le monde !</h1>
+        </dd>
+    </dl>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Operations</title>
+    <script type="text/javascript">
+        var list=new Map();
+        list.set("name","Tharun");
+        list.set("Age",21);
+        list.set("Gender","M");
+        document.write(list.get("Name")+"<br>");
+        document.write(list.has("Occuption")+"<br>");
+        document.write(list.has("NAME".toLowerCase())+"<br>");
+         document.write(list.size +"<br>");  
+         
+         for(var keys of list.keys()){
+            document.write(keys+"<br>");
+         }
+
+         for(var values of list.values()){
+            document.write(values+"<br>");
+         }
+         
+        for(var item of list.entries()){
+            document.write(`${item}<br>`);
+         }
+
+        document.write(list.delete("Gender")+"<br>");        
+
+        for(var item of list.entries()){
+            document.write(`${item}<br>`);
+         }
+
+         document.write(list.clear());
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

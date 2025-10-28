@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceesing toggles</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        .bi-dot{
+            font-size:100px;
+            color: red;
+            animation:bounce  infinite alternate;
+            animation-duration: 400ms;
+        }
+        .bi-fan{
+            font-size:30px;
+            color: rgb(0, 179, 255);
+            animation:spin  infinite ;
+            animation-duration:600ms;
+        }
+        .bi-dot:nth-child(1),.bi-fan:nth-child(1){
+            animation-delay: 0.5s;
+        }
+        .bi-dot:nth-child(2),.bi-fan:nth-child(2){
+            animation-delay: 1s;
+        }
+        .bi-dot:nth-child(3),.bi-fan:nth-child(3){
+            animation-delay: 1.5s;
+        }
+        .bi-dot:nth-child(4),.bi-fan:nth-child(4){
+            animation-delay: 2s;
+        }
+        .bi-dot:nth-child(5),.bi-fan:nth-child(5){
+            animation-delay: 2.5s;
+        }
+        .load,.fans{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .load span{
+            margin-left: -40px;
+        }
+        .fans span{
+            margin-right: 30px;
+        }
+        @keyframes spin{
+            from{
+                transform: rotateX(90deg);
+            }
+            50%{
+                transform: rotateY(180deg);
+            }
+            to{
+                transform: rotateZ(360deg);
+            }
+        }
+        @keyframes bounce{
+            to{
+                transform: translateY(10px);
+            }
+        }
+        .sliders{
+            display: flex;
+            overflow: hidden;
+        }
+        @keyframes slide1 {
+            from {
+                margin-left: 200%;
+            }
+            50% {
+                margin-left: 0%;
+            }
+            to {
+                margin-left:-200%;
+            }
+        }
+        @keyframes slide2 {
+            from {
+                margin-left: 200%;
+            }
+            to {
+                margin-left:300px;
+            }
+        }
+        .slide1 {
+            animation-name: slide1;
+            animation-duration: 5s;
+        }
+        .slide3 {
+            animation-name: slide2;
+            animation-duration: 5s;
+            animation-delay:1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="sliders">
+        <img class="slide1" src="../public/images/youtube-banner.jpg" width="100%">
+        <img class="slide3" src="../public/images/youtube-banner.jpg" width="100%">
+    </div>
+    <div class="load">
+        <span class="bi bi-dot"></span>
+        <span class="bi bi-dot"></span>
+        <span class="bi bi-dot"></span>
+        <span class="bi bi-dot"></span>
+        <span class="bi bi-dot"></span>
+    </div>
+    <div class="fans">
+        <span class="bi bi-fan"></span>
+        <span class="bi bi-fan"></span>
+        <span class="bi bi-fan"></span>
+        <span class="bi bi-fan"></span>
+        <span class="bi bi-fan"></span>
+    </div>
+</body>
+</html>

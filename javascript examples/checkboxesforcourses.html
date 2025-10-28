@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkboxes</title>
+    <script type="text/javascript">
+        var courses=["HTML","CSS","Javascript","Bootstrap"];
+        function bodyload(){
+            courses.map(function(value){
+                var li=document.createElement("li");
+                li.innerHTML=`<input type="checkbox"><label>${value}</label>`;
+                <!--var input=document.createElement("input");input.type="checkbox";var label=document.createElement("label");label.innerHTML=value;li.appendChild(input);li.appendChild(label);-->
+                document.querySelector("ol").appendChild(li);
+            })
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <ol style="list-style:none;">
+
+    </ol>
+</body>
+</html>

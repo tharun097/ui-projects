@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery DOM Methods</title>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        $(()=>{
+            $("h1").text("jQuery DOM Methods-Demo").css("background-color","darkcyan").css("color","white").css("width","450px").css("border-radius","2px");
+            $("p").text("jQuery ");
+            $("p").prepend("This is a ");
+            $("p").append("DOM Methods demo seesion.");
+            $("p").before("Hey,Tharun..!");
+            $("p").after("Best Regards,"+"<br>"+"TCS Campus Bangalore.")
+        })
+    </script>
+</head>
+<body>
+    <h1 align="center"></h1>
+    <p></p>
+</body>
+</html>

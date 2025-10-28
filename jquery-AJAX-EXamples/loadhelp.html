@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        $(()=>{
+            $("button").click(()=>{
+                var now =new Date();
+                $("p").html(now.toLocaleTimeString());
+                $.ajax({
+                    method:"get",
+                    url:"../data/help.txt",
+                    success:(response)=>{
+                        $("pre").html(response);
+                    },
+                    error:(errObj)=>{
+                        $("pre").html(`${errObj.status} ${errObj.statusText}`.fontcolor("red"));
+                    }
+                });
+            })
+        })
+        .ajaxStart(()=>{
+            alert("The data request has been ready to send\nAre you sure??");
+        })
+        .ajaxSend(()=>{
+            alert("Request has been sent to server");
+        })
+        .ajaxSuccess(()=>{
+            alert("Server accepted the request successfully");
+        })
+        .ajaxComplete(()=>{
+            alert("Server configured the data succesfully for you");
+        })
+        .ajaxStop(()=>{
+            alert("Data configuration successfully");
+        })
+    </script>
+</head>
+<body>
+    <p></p>
+    <button>Load Help</button>
+    <pre>
+
+    </pre>
+</body>
+</html>

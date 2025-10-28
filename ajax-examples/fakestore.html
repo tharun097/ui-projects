@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX-demo1</title>
+    <script>
+        function bodyload(){
+            var time=new Date();
+            document.getElementById("timer").innerHTML=`Page loads at:${time.toLocaleTimeString()}`;
+        }
+        function Getclick(){
+            var http=new XMLHttpRequest();
+            http.open("get","http://fakestoreapi.com/products",true);
+            http.send();
+            http.onreadystatechange=function(){
+                if(http.readyState==4){
+                    var now=new Date();
+                    document.getElementById("innertimer").innerHTML=`Actual data loads time:${now.toLocaleTimeString()}`;
+                    var products=JSON.parse(http.responseText);
+                    <!--console.log(products);-->
+                    products.map((item)=>{
+                        var li=document.createElement("li");
+                        li.innerHTML=`${item.title}:&#8377;<b>${item.price}</b>`;
+                        document.querySelector("ol").appendChild(li);
+                    })
+                }
+            }
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    
+    <p id="timer"></p>
+    <button onclick="Getclick()">Get Data</button>
+    <p id="innertimer"></p>
+    <ol>
+
+    </ol>
+</body>
+</html>

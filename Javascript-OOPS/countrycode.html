@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;,">
+    <title>varification</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/5.0.0/mdb.min.css">
+</head>
+<style>
+    body{
+        background-color: #333;
+    }
+    .flags{
+        padding: 10px;
+        border-radius: 4px;
+    }
+    .fa-solid, .fas {
+        height: 10.5px;
+    }
+</style>
+<body>
+    <div class="container d-flex flex-column justify-content-center align-items-center" style="height: 100vh;">
+        <div class="d-flex justify-content-center">
+            <select onchange="selectCountry()" class="form-select w-auto bg-secondary text-dark" style="font-weight: bold;" name="country" id="country"></select>
+        </div>
+        <div class="m-5 input-group w-auto">
+            <input disabled id="numCode" class="form-control bg-secondary w-auto" value="00" type="button">
+            <input disabled id="number" onkeyup="verifyNumber()" class="form-control bg-secondary w-auto" type="text">
+            <span class="flags border border-2 bg-secondary d-flex align-items-center" >
+                <i class="flag m-auto"></i>
+            </span>
+        </div>
+        <div><p class="text-danger" id="error"></p></div>
+    </div>
+    <script>
+        let countries = ['Select Country', 'India', 'USA', 'UK'];
+        let select = document.querySelector('select');
+        let flag = document.querySelector('i');
+        let numCode = document.getElementById('numCode');
+        let number = document.getElementById('number');
+        let error = document.getElementById('error');
+        let INDPattern = /^\d{10}$/;
+        let USAPattern = /^\d{3} \d{3} \d{4}$/
+        let UKPattern = /^\d{4} \d{6}$/
+        let options = countries.map(country=>`<option value=${country}>${country}</option>`).join('');
+        select.innerHTML=options;
+
+        function verifyNumber(){
+            if(select.value=='India' && !INDPattern.test(number.value)){
+                error.innerHTML = 'must have 10 digits and in [ 0000000000 ] pattern'
+            }else if(select.value=='USA' && !USAPattern.test(number.value)){
+                error.innerHTML = 'must have 10 digits and in [ 000 000 0000 ] pattern'
+            }else if(select.value=='UK' && !UKPattern.test(number.value)){
+                error.innerHTML = 'must have 10 digits and in [ 0000 000000 ] pattern'
+            }else{
+                error.innerHTML = ""
+            }
+        }
+
+        function selectCountry(){
+            number.disabled = false;
+            let val = select.value;
+            flag.classList.add('flag')
+            flag.classList.remove('flag-india', 'flag-united-states', 'flag-united-kingdom', 'fas', 'fa-question');
+            switch (val) {
+                case 'India':
+                    flag.classList.add('flag-india');
+                    numCode.value = '+91';
+                    number.placeholder = '0000000000';
+                    number.pattern = INDPattern;
+                    error.innerHTML=""
+                    number.value=""
+                break;
+                case 'USA':
+                    flag.classList.add('flag-united-states');
+                    numCode.value = '+1';
+                    number.placeholder = '000 000 0000';
+                    number.pattern = USAPattern;
+                    error.innerHTML=""
+                    number.value=""
+                break;
+                case 'UK':
+                    flag.classList.add('flag-united-kingdom');
+                    numCode.value = '+44';
+                    number.placeholder = '0000 000000';
+                    number.pattern = UKPattern;
+                    error.innerHTML=""
+                    number.value=""
+                break;
+                default:
+                    flag.classList.remove('flag')
+                    flag.classList.add('fas', 'fa-question');
+                    number.placeholder = 'Enter phone number';
+                    numCode.value = '00';
+                    error.innerHTML="Please select the country first"
+                    number.value=""
+                break;
+            }
+        }
+    </script>
+</body>
+</html>

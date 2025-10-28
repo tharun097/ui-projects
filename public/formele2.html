@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>formele2</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        dt{
+            color: brown;
+            font-weight: bold;
+            font-style: italic;
+        }
+        ul{
+            list-style: none;
+        }
+        li{
+            background-color: darkcyan;
+            padding-bottom: 5px;
+            margin-bottom:10px;
+        }
+    </style>
+  </head>
+  <body>
+    <form method="get">
+        <div>
+            <h3>Number-datatype</h3>
+            <dl>
+                <dt>Age</dt>
+                <dd><input type="number" name="age" min="18" max="60" step="1" value="20"></dd>
+                <dt>Rate</dt>
+                <dd><input type="number" name="rate" min="10.85" max="90.55" step="0.45" value="10.75"></dd>
+            </dl>
+        </div>
+        <div>
+            <h3>Range-datatype</h3>
+            <dl>
+                <dt>Age</dt>
+                <dd>18<input type="range" name="age" min="18" max="60" step="1" value="20">60</dd>
+                <dt>Rate</dt>
+                <dd>10.85<input type="range" min="10.85" name="rate" max="90.55" step="0.45" value="10.75">90.55</dd>
+            </dl>
+        </div>
+        <div>
+            <h3>Email-datatype</h3>
+            <dl>
+                <dt>Email</dt>
+                <dd>
+                    <input type="email" name="email" placeholder="Enter valid e-mail">
+                </dd>
+            </dl>
+        </div>
+        <div>
+            <h3>URL-datatype</h3>
+            <dl>
+                <dt>URL</dt>
+                <dd>
+                    <input type="url" name="url" placeholder="Validate url" required>
+                    <button>Validate</button>
+                </dd>
+            </dl>
+        </div>
+        <div>
+            <h3>Color-datatype</h3>
+            <dl>
+                <dt>Select color:</dt>
+                <dd>
+                    <input type="color" name="color" value="#00ff00" >
+                </dd>
+            </dl>
+        </div>
+        <div>
+            <h3>File selector</h3>
+            <dl>
+                <dt>Choose any type of file:</dt>
+                <dd>
+                    <input type="file" name="Anyfile">
+                </dd>
+                <dt>Only specific files</dt>
+                <dd>
+                    <input type="file" accept=".jpg">
+                    <input type="file" accept=".jpg,.png">
+                </dd>
+                <dt>Multiple files selector</dt>
+                <dd>
+                    <input type="file" accept=".jpg,.png" multiple>
+                </dd>
+            </dl>
+        </div>
+        <div>
+            <h3>Date and Time</h3>
+            <dt>Date</dt>
+            <dd>
+                <input type="date" name="date" min="2023-06-06" max="2023-10-18">
+            </dd>
+            <dt>time</dt>
+            <dd>
+                <input type="time" name="time">
+            </dd>
+            <dt>Datetime-local</dt>
+            <dd>
+                <input type="datetime-local">
+            </dd>
+            <dt>Month</dt>
+            <dd>
+                <input type="month">
+            </dd>
+            <dt>Year</dt>
+            <dd>
+                <input type="year" min="2000" max="2023" value="2022">
+            </dd>
+            <dt>Week</dt>
+            <dd>
+                <input type="week">
+            </dd>
+        </div>
+        <div>
+            <h3>RadioButtons[Mutex mechanism]</h3>
+            <dl>
+                <dt>Select Gender:</dt>
+                <dd>
+                    <input type="radio" name="Gender" value="Male" checked>Male
+                    <input type="radio" name="Gender" value="Female">Female
+                    <input type="radio" name="Gender" value="Transgender">Transgender
+                </dd>
+            </dl>
+        </div>
+        <div>
+            <h3>Checkbox</h3>
+            <dt>Checkbox-selector</dt>
+            <ul>
+                <li><input type="checkbox" name="cond1" value="Agree1">Condition1</li>
+                <li><input type="checkbox" name="cond2" value="Agree2">Condition2</li>
+                <li><input type="checkbox" name="cond3" value="Agree3">Condition3</li>
+                <li><input type="checkbox" name="cond4" value="Agree4">Condition4</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Dropdown list</h3>
+            <label for="dropdown">Select below:</label>
+            <select name="dropdown">
+                <option>Car</option>
+                <option value="Two-wheeler" selected>Bike</option>
+                <option value="Plane" disabled>Flight</option>
+                <option>Bus</option>
+            </select>
+            <div>
+                <label for="dropdown">Select category wise:</label>
+            <select name="dropdown">
+                <optgroup label="By road">
+                <option value="car">Car</option>
+                <option value="Two-wheeler">Bike</option>
+                <option value="Bus">Bus</option>
+                <option value="train" selected>Train</option>
+                </optgroup>
+                <optgroup label="By Air">
+                    <option value="Flight">Aeroplane</option>
+                    <option value="jet" disabled>Mini-plane</option>
+                </optgroup>
+                <optgroup label="By water">
+                    <option value="MIni-boat" disabled>Local boats</option>
+                    <option value="Ships">Ship-Big Casino</option>
+                </optgroup>
+                <optgroup label="By walk">
+                    <option value="slow">Official route</option>
+                    <option value="fast">Shortcuts</option>
+                </optgroup>
+            </select>
+            </div>
+        </div>
+        <div>
+            <h3>ListBox</h3>
+            <label for="dropdown">Select below:</label>
+            <select name="dropdown" size="2" multiple>
+                <option>Car</option>
+                <option value="Two-wheeler" selected>Bike</option>
+                <option value="Plane" disabled>Flight</option>
+                <option>Bus</option>
+            </select>
+            <div>
+                <label for="dropdown">Select category wise:</label>
+            <select name="dropdown" size="4" multiple>
+                <optgroup label="By road">
+                <option value="car">Car</option>
+                <option value="Two-wheeler">Bike</option>
+                <option value="Bus">Bus</option>
+                <option value="train" selected>Train</option>
+                </optgroup>
+                <optgroup label="By Air">
+                    <option value="Flight">Aeroplane</option>
+                    <option value="jet" disabled>Mini-plane</option>
+                </optgroup>
+                <optgroup label="By water">
+                    <option value="MIni-boat" disabled>Local boats</option>
+                    <option value="Ships">Ship-Big Casino</option>
+                </optgroup>
+                <optgroup label="By walk">
+                    <option value="slow">Official route</option>
+                    <option value="fast">Shortcuts</option>
+                </optgroup>
+            </select>
+            </div>
+        </div>
+        <div>
+            <h3>TextArea</h3>
+            <textarea rows="20" cols="60" placeholder="Enter your text here..">
+
+            </textarea>
+        </div>
+        <div>
+            <h3>Meter</h3>
+            <meter min="1" max="100" low="2" high="90" value="80"></meter>
+            <meter min="1" max="100" low="40" high="80" value="90"></meter>
+            <meter min="1" max="100" low="70" high="90" value="100"></meter>
+        </div>
+        <div>
+            <h3>Progress</h3>
+            <dl>
+                <dt>Progressing..</dt>
+                <dd>
+                    <progress></progress>
+                </dd>
+                <dt>40% completed</dt>
+                <dd>
+                    <progress min="1" max="100" value="40"></progress>
+                </dd>
+                <dt>100% completed</dt>
+                <dd>
+                    <progress min="1" max="100" value="100"></progress>
+                </dd>
+            </dl>
+        </div>
+    </form>
+  </body>
+</html>

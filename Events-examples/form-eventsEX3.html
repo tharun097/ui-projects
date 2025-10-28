@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form events</title>
+    <script>
+        function CityChange(){
+            frmRegister.submit();
+        }
+    </script>
+</head>
+<body>
+    <form name="frmRegister">
+        <dl>
+            <dt>Username:</dt>
+            <dd><input type="text" placeholder="Enter Username" name="user"></dd>
+            <dt>Select City</dt>
+            <dd>
+                <select onchange="CityChange()" name="City">
+                    <option>Select Your City</option>
+                    <option>Delhi</option>
+                    <option>Hyd</option>
+                </select>
+            </dd>
+        </dl>
+    </form>
+</body>
+</html>

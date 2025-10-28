@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cube</title>
+    <style>
+        h1{
+            text-align: center;
+            text-decoration:blueviolet underline 10px;
+        }
+        .box:hover{
+            border: 2px solid red;
+        }
+        .b1{
+            height: 200px;
+            width: 200px;
+            border: 2px solid black;
+            transform: translate(550PX,250px);
+            transform: matrix(1,-0.2,0,1,500,250);            
+        }
+        .b2{
+            height: 200px;
+            width: 200px;
+            border: 2px solid black;
+            transform: translate(400PX,250px);
+            transform: matrix(1,-0.2,0,1,350,-30);            
+        }
+        .b3{
+            height: 200px;
+            width: 150px;
+            border: 2px solid black;
+            transform: matrix(1,0.5,0,1,350,-175);
+        }
+        .b4{
+            height: 200px;
+            width: 150px;
+            border: 2px solid black;
+            transform: matrix(1,0.5,0,1,550,-420);
+        }
+        @keyframes turn {
+            from { transform: rotate3d(0, 0, 0, 0); }
+            to { transform: rotate3d(1, 1, 0, 360deg); }
+          }
+          
+          .container {
+            width: 200px;
+            height: 200px;
+            perspective: 500px;
+            margin: 100px;
+          }
+          
+          .cube {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            animation: turn 5s linear infinite;
+          }
+          
+          .face {
+            width: 200px;
+            height: 200px;
+            background: skyblue;
+            border: 2px solid black;
+            position: absolute;
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            font-size: 2rem;
+            transition: transform 500ms;
+          }
+          
+          .front {
+            transform: translateZ(100px);
+          }
+          
+          .back {
+            transform: translateZ(-100px) rotateY(180deg);
+          }
+          
+          .left {
+            transform: translateX(-100px) rotateY(-90deg);
+          }
+          
+          .right {
+            transform: translateX(100px) rotateY(90deg);
+          }
+          
+          .top {
+            transform: translateY(-100px) rotateX(90deg);
+          }
+          
+          .bottom {
+            transform: translateY(100px) rotateX(-90deg);
+          }
+          
+          @media (prefers-reduced-motion: reduce) {
+            .cube {
+              animation: none;
+              transform: rotate3d(1, 1, 0, 45deg);
+            }
+          }
+          
+    </style>
+</head>
+<body>
+    <div>
+        <h1>CUBE DESIGN</h1>
+    </div>
+    <div class="box">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="b3"></div>
+        <div class="b4"></div>
+    </div>
+    <div class="container">
+        <div class="cube">
+          <div class="face top">Top</div>
+          <div class="face bottom">Bottom</div>
+          <div class="face left">Left</div>
+          <div class="face right">Right</div>
+          <div class="face front">Front</div>
+          <div class="face back">Back</div>
+        </div>
+      </div>
+      
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modules-DEMO</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script type="module">
+        import Email,{Hello,Greet} from '../library/modules/home.module.js';
+        import Multiply,{Addition,copyrights} from '../library/modules/math.module.js';
+
+        document.querySelector("p").innerHTML=Hello()+"<br>"+Email()+Greet();
+        document.getElementById("para").innerHTML=Addition(2,3)+"<br>"+Multiply(5,3);
+        document.querySelector("span").innerText=copyrights;
+    </script>
+</head>
+<body>
+    <p></p>
+    <p id="para"></p>
+    <footer align="center">
+        &copy;
+        <span></span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Barcode</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/jquery.qrcode/jquery.qrcode.min.js"></script>
+    <script>
+        $(()=>{
+            $("#qrcode").qrcode({width: 104,height: 104,text: "size doesn't matter"});
+            $("#barcode").css("width","300px"); 
+        })
+    </script>
+</head>
+<body class="container-fluid">
+    <div class="card m-2 p-2 w-25">
+        <img class="card-img-top" src="../public/images/Vivo1.jpg" height="300">
+        <div class="card-footer d-flex gap-2">
+            <div id="qrcode">
+                
+            </div>
+            <div>
+                <a href="https://www.instagram.com/urs_enemy444/" style="text-decoration: none;" target="_blank"><span>Follow my page on <span class="bi bi-instagram" style="color: pink;"></span></a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

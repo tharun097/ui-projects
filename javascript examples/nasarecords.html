@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA API</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function FetchClick(){
+            alert("Data is going to fetch\n Please wait....");
+            fetch("https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&api_key=DEMO_KEY")
+            .then(function(res){
+                return res.json();
+            })
+            .then(function(mars){
+                mars.photos.map(function(item){
+                    var tr=document.createElement("tr");
+                    var tdID=document.createElement("td");
+                    var tdPre=document.createElement("td");
+                    var tdCamera=document.createElement("td");
+                    var tdRover=document.createElement("td");
+
+                    tdID.innerHTML=item.id;
+                    tdPre.innerHTML=`<a href="${item.img_src}" target="_blank"><img src=${item.img_src} width="200" height="200"></a>`;
+                    tdCamera.innerHTML=item.camera.full_name;
+                    tdRover.innerHTML=item.rover.name;
+
+                    tr.appendChild(tdID);
+                    tr.appendChild(tdPre);
+                    tr.appendChild(tdCamera);
+                    tr.appendChild(tdRover);
+
+                    document.querySelector("tbody").appendChild(tr);
+                })
+            })
+        }
+    </script>
+</head>
+<body class="container-fluid mt-4">
+    <button class="btn btn-primary" onclick="FetchClick()">Fetch</button>
+    <br><br>
+    <table width="100%" border="1" class="table table-hover p-2">
+        <thead>
+            <tr class="position-sticky top-0">
+                <th>Photo ID</th>
+                <th>Preview</th>
+                <th>Camera Name</th>
+                <th>Rover Name</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+</body>
+</html>

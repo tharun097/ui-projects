@@ -1,0 +1,27 @@
+<script type="text/javascript">
+    var tv = {
+        "Name": "Samsung TV",
+        "Price": 45000.44,
+        "Qty": 0,
+        "Stock": true,
+        "Cities": ["Delhi", "Hyd"],
+        "Rating": {"Rate":4.2, "Count": 3400},
+        "Total": function(){
+            return this.Qty * this.Price;
+        },
+    "Print":function(){
+        document.write(`
+          Name ->${this.Name}<br>
+          Price ->${this.Price}<br>
+          Qty ->${this.Qty}<br>
+          Stock ->${this.Stock}<br>
+          Cities ->${this.Cities.join("/")}<br>
+          Rating Count ->${this.Rating.Rate}:[${this.Rating.Count}]<br>
+          Total ->${this.Total()}
+        `);
+    }
+}
+    tv.Qty=parseInt(prompt("Enter a value"));
+    tv.Print();
+    
+</script>

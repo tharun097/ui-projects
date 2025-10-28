@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <script type="text/javascript">
+        function Timer(){
+            var now=new Date();
+            document.querySelector("p").innerHTML=now.toLocaleTimeString();
+            var hr=now.getHours();
+            if(hr>=6 && hr<12){
+                document.getElementById("msg").innerHTML="Good Morning..!";
+            }       
+            else if(hr>=12 && hr<16){
+                document.getElementById("msg").innerHTML="Good Afternoon..!";
+            }  
+            else if(hr>=16 && hr<19){
+                document.getElementById("msg").innerHTML="Good Evening..!";
+            }
+            else{
+                document.getElementById("msg").innerHTML="Good Night..!";
+            }
+        }
+
+        var clock;
+        function bodyload(){
+            clock=setInterval(Timer,1000);
+        }
+
+        function StopClick(){
+            clearInterval(clock);
+            document.getElementById("op").innerHTML="(Paused)";
+        }
+
+        function StartClick(){
+            bodyload();
+            document.getElementById("op").innerHTML="(Resumed)";
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <div id="msg" align="center" style="font-size:30px;color:green;"></div>
+    <p style="font-size:40px;" align="center"></p>
+    <p id="op" style="font-size:40px;color:black" align="center"></p>
+    <div align="center">
+        <button onclick="StopClick()">Stop</button>
+        <button onclick="StartClick()">Start</button>
+    </div>
+</body>
+</html>

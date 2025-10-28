@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+</head>
+<body>
+    <div class="carousel slide carousel-dark" id="banners" data-bs-ride="carousel">
+        <button class="carousel-control-prev carousel-fade" data-bs-target="#banners" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next carousel-fade" data-bs-target="#banners" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="1000">
+                <img src="../public/images/banner1.jpg" style="height:280px;">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="../public/images/banner2.jpg" style="height:280px;">
+            </div>
+            <div class="carousel-item" data-bs-interval="3000">
+                <img src="../public/images/banner3.jpg" style="height:280px;">
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <img src="../public/images/banner4.jpg" style="height:280px;">
+            </div>
+            <div class="carousel-item" data-bs-interval="7000">
+                <img src="../public/images/banner5.jpg" style="height:280px;">
+            </div>
+            <div class="carousel-item" data-bs-interval="6000">
+                <div style="height: 280px;" class="d-flex justify-content-center align-items-center">
+                    <div>
+                        <p>Register for more content</p>
+                        <div class="input-group input-group-lg">
+                            <input type="email" placeholder="Your email address" class="form-control">
+                            <button class="btn btn-danger">Get Started <span class="bi bi-chevron-right"></span> </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-indicators">
+            <button class="active" data-bs-target="#banners" data-bs-slide-to="0"></button>
+            <button  data-bs-target="#banners" data-bs-slide-to="1"></button>
+            <button data-bs-target="#banners"  data-bs-slide-to="2"></button>
+            <button data-bs-target="#banners"  data-bs-slide-to="3"></button>
+            <button data-bs-target="#banners"  data-bs-slide-to="4"></button>
+            <button data-bs-target="#banners"  data-bs-slide-to="5"></button>
+        </div>
+    </div>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

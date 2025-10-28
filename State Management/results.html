@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <script>
+        var data = [
+        {Topic: "HTML", Details:["Void Elements", "Normal Elements","RC Data Elements"]},
+        {Topic: "JavaScript", Details:["Variables", "Data Types", "Operators"]}
+    ];
+    function bodyload(){
+        var str=location.search.substring(location.search.indexOf("=")+1);
+        document.querySelector("h2").innerHTML=`${str} Topics`;
+        var obj=data.find((item)=>{
+            return item.Topic==str;
+        });
+        if(obj){
+            obj.Details.map((info)=>{
+                var li=document.createElement("li");
+                li.innerHTML=info;
+                document.querySelector("ol").appendChild(li);
+            })
+        }else{
+            document.write(`404 not found`.fontsize("20").fontcolor("red"));
+        }
+    }
+    </script>
+</head>
+<body onload="bodyload()">
+    <h2></h2>
+    <ol>
+
+    </ol>
+</body>
+</html>

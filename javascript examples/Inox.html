@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Elements for Input</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function BookClick(){
+            document.getElementById("btnContainer").style.display="none";
+            document.getElementById("summaryContainer").style.display="block";
+
+            document.getElementById("lblMovie").innerHTML=document.getElementById("optMovie").value;
+            document.getElementById("lblShow").innerHTML=document.getElementById("optShow").value;
+            document.getElementById("lblScreen").innerHTML=document.getElementById("optScreen").value;
+            document.getElementById("lblSeats").innerHTML=document.getElementById("optSeats").value;
+            document.getElementById("lblArea").innerHTML=document.getElementById("optArea").value;
+
+            movieName=document.getElementById("optMovie").value;
+            if(movieName=="BRO"){
+                document.getElementById("imgPoster").src="../public/images/BRO.jpg";
+            }
+            else if(movieName=="I Love You ANU"){
+                document.getElementById("imgPoster").src="../public/images/bag.jpg";
+            }
+            else if(movieName=="Mission Impossible"){
+                document.getElementById("imgPoster").src="../public/images/Mission_Impoosible.jpg";
+            }
+            else{
+                document.getElementById("imgPoster").src="../public/images/NO SHOW.jpg";
+            }
+
+            document.getElementById("mars").style.display="block";
+        }
+        function ModifyClick(){
+            document.getElementById("btnBook").innerHTML="Update";
+            document.getElementById("btnBook").className = "btn btn-warning";
+        }
+    </script>
+</head>
+<body class="container-fluid">
+    <div class="mt-4">
+        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal" id="btnContainer">Seats Booking</button>
+    </div>
+    <div class="modal fade"  id="modal">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header bg-info">
+                    <h4>Quick Booking</h4>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body bg-dark text-white">
+                    <div class="d-flex justify-content-around p-2 m-2">
+                        <div>
+                            <select class="form-select w-100" id="optMovie">  
+                                <option>Select Movie</option>
+                                <option>BRO</option>
+                                <option>Mission Impossible</option>
+                                <option  value="I Love You ANU">Love You Anu</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="form-select w-100" id="optShow">
+                                <option>Select Showtime</option>
+                                <option>11:30</option>
+                                <option>2:30</option>
+                                <option>6:30</option>
+                                <option>9:30</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="form-select w-100" id="optScreen">
+                                <option>Select Screen</option>
+                                <option>V Mega</option>
+                                <option>NMAX</option>
+                                <option>BigC</option>
+                                <option>SVC</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="form-select w-100" id="optArea">
+                                <option>Select Area</option>
+                                <option>SriKantam</option>
+                                <option>RF Road</option>
+                                <option>Rudrampeta</option>
+                            </select>
+                        </div>
+                        <div>
+                            <select class="form-select w-100" id="optSeats">
+                                <option>Seats</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button onclick="BookClick()" class="btn btn-success" data-bs-dismiss="modal" id="btnBook">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 border w-50 border-3 p-2 m-2 border-success p-4 " style="display: none;" id="summaryContainer">
+        <div class="d-flex justify-content-center align-items-center ms-4">
+            <div>
+                <img border="1" width="150" height="150" id="imgPoster">
+            <button data-bs-toggle="modal" data-bs-target="#modal" class="btn btn-link d-block" onclick="ModifyClick()">Modify Booking</button>
+            <dl class="row">
+            <dt class="col-2">Movie</dt>
+            <dd class="col-10" id="lblMovie"></dd>
+            <dt class="col-2">Showtime</dt>
+            <dd class="col-10" id="lblShow"></dd>
+            <dt class="col-2">Screen</dt>
+            <dd class="col-10" id="lblScreen"></dd>
+            <dt class="col-2">Area</dt>
+            <dd class="col-10" id="lblArea"></dd>
+            <dt class="col-2">No.of Seats</dt>
+            <dd class="col-10" id="lblSeats"></dd>
+            </dl>
+            </div>
+        </div>
+    </div>
+    <marquee class="bg-primary text-warning mt-2 fw-bold fst-italic ms-2 w-50" style="display:none;" id="mars">Happy Time....Happy Show...Happy Family Moments..<span class="bi bi-heart-fill" style="color:red;"></span></marquee>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+</body>
+</html>

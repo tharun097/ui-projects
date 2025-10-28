@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+        <style>
+            section {
+                display: grid;
+                grid-template-columns: 4fr 8fr;
+            }
+            iframe {
+                border:none;
+            }
+            h2{
+                background-color: aqua;
+                color: brown;
+            }
+            figcaption{
+                background-color: black;
+                color: aqua;
+                width:88%;
+                text-align: center;
+            }
+    
+        </style>
+    </head>
+    <body>
+        <section>
+                <nav>
+                   <ol>
+                    <li><a href="images/ad5.jpg" download="ADfive">AD5</a></li>
+                    <li><a href="./shopper_temp.html">Shopper.</a></li>
+                    <li><a href="../public/docs/eapcet.pdf" target="sep">EAPCET</a></li> 
+                    <li><a href="../public/docs/Multi Banking System Project PPT.ppt">MBS</a></li>
+                    <li><a href="../public/docs/PassGEN.docx">PwdGEN</a></li>
+                <!--Same content but on click to one link it will be redirecting to new tab to present that content using html5 attribute [target="_blank"]-->
+                    <h5>Same content but on click to one link it will be redirecting to new tab to present that content using html5 attribute [target="_blank"]</h5>
+                    <ul>
+                    <li><a href="images/amazon-banner.jpg" target="_blank">Amazon-Banner</a></li>
+                    <li>Whatsapp:<a href="https://wa.me/919014435414?text=hi" target="_blank">Sent</a></li>
+                    <h4>Content embedding in same page using iframe</h4>
+                    <li><a href="../public/docs/winrar-x64-621.exe">Zip</a></li>
+                    <li><a href="../public/videos/VID-20210629-WA0017.mp4" target="sep">Video</a></li>
+                    <li><a href="https://www.youtube.com/embed/vPauKLk-cn8" target="sep">AZURE</a></li>
+                    <li><a href="../public/course-cards.html" target="sep">Courses</a></li>
+                    <li>Mail:<a href="mailto:192g1a0509@gmail.com" target="sep">192g1a0509@gmail.com</a></li>
+                <!--Same content but on click to link it will be redirecting to new window to present the content bu using javascript[window.open('path','title','features(such as width,height)')] function-->
+                    <h5>Same content but on click to link it will be redirecting to new window to present the content by using javascript[href="javascript:window.open('path','title','features(such as width,height)')"] function</h5>
+                    <ol type="I">
+                        <li><a href="javascript:window.open('images/amazon-banner.jpg','amzon','width=300 height=400')" >Banner</a></li>
+                        <li><a href="javascript:window.open('https://www.youtube.com/embed/9TUCCZzRLo4','Python','width=300 height=400')">Python Online&copy;</a></li>
+                        <li>Call:<a href="javascript:window.open('tel:9347758985','Phone','width=500 height=500')">+91-9347758985</a></li>
+                    </ol>
+                    <h2>Working with multiple iframes</h2>
+                    <figure>
+                        <iframe width="300" src="https://www.youtube.com/embed/8ffFPCj6SlU" height="300"></iframe>
+                        <figcaption>AWS</figcaption>
+                    </figure>
+                    <figure>
+                        <iframe width="300" height="300" src="https://www.youtube.com/embed/ISjsJ44ZZcU"></iframe>
+                        <figcaption>DS Training</figcaption>
+                    </figure>
+                </nav>
+                <main>
+                    <iframe name="sep" width="100%" height="800"></iframe>
+                </main>
+        </section>
+    </body>
+</html>

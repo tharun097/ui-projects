@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Elements</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function Bodyload(){
+            var datarow=document.createElement("tr");
+            var item1=document.createElement("td");
+            var item2=document.createElement("td");
+            var item3=document.createElement("td");
+            item1.innerHTML="Fujistu 6G Bag";
+            item2.innerHTML="Brown shade";
+            item3.innerHTML="4783.90";
+            datarow.appendChild(item1);
+            datarow.appendChild(item2);
+            datarow.appendChild(item3);
+            document.querySelector("tbody").appendChild(datarow);
+
+            var caption=document.createElement("caption");
+            caption.innerHTML="Registration Details";
+            caption.style.fontWeight="bold";
+            caption.style.fontSize="20px";
+            document.querySelector("header").appendChild(caption);
+        }
+    </script>
+</head>
+<body onload="Bodyload()">
+        <div class="d-flex justify-content-center w-100 d-inline">
+            <header></header>
+        </div>
+        <table rules="all" cellspacing="6" cellpadding="6" frame="box" class="container table table-info table-active" width="600" height="500">
+            <thead>
+                <tr>
+                    <th>Brand Name</th>
+                    <th>Color</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            </tbody>
+        </table>
+</body>
+</html>

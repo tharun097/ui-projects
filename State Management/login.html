@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        function LoginClick(){
+            var userid=document.getElementById("user").value;
+            localStorage.setItem("Uid",userid);
+            location.href="store.html";
+        }
+    </script>
+</head>
+<body>
+    <h1><span class="bi bi-person-check-fill"></span>Login</h1>
+    <dl>
+        <dt>UserName</dt>
+        <dd><input type="text" placeholder="Enter Usernme" name="username" id="user"></dd>
+        <dt>Password</dt>
+        <dd><input type="password" id="pwd" name="pass" required></dd>
+    </dl>
+    <div>
+        <button onclick="LoginClick()">Login</button>
+    </div>
+</body>
+</html>

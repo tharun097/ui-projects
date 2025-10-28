@@ -1,0 +1,22 @@
+Syntax:
+    $.ajax({settingsObject})
+
+    {
+       method    :  It defines the request method.
+               GET    -  Fetching
+               POST    -  Submitting
+               PUT    -  Update
+               PATCH    -  Partial Update
+               DELETE- Deleting
+
+       url        : It defines the source URL that sends data to application.
+           
+       success: It is a callback function that executes when request is success.
+              It returns response according to the content type. [JSON, XML, HTML..]
+   
+       error    : It is a callback function that executes when request fails.
+              It returns error object that comprises of error details like
+                a) status
+                b) statusText
+                c) headers etc..
+    }

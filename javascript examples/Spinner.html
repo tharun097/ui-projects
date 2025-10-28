@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Image</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style type="text/css">
+        @keyframes picture{
+            from{
+                width:70px;
+                height:80px;
+            }
+            to{
+                width:200px;
+                height:200px;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var count=0;
+        function LoadingStatus(){
+            var img=document.querySelector("img");
+            count++;
+            document.getElementById("lblStatus").innerHTML=`${count}% <br> Please wait...`;
+            if(count==100){
+                document.getElementById("loadingContainer").style.display="none";
+                document.getElementById("imageContainer").style.display="block";
+                img.style.animationName="picture";
+                img.style.animationDuration="5s";
+            }
+        }
+        function LoadClick(){
+            setInterval(LoadingStatus,50);
+            document.getElementById("buttonContainer").style.display = "none";
+            document.getElementById("loadingContainer").style.display = "block";
+        }
+    </script>
+</head>
+<body class="container-fluid d-flex mt-4 justify-content-center align-items-center">
+    <div>
+        <div id="buttonContainer">
+            <button class="btn btn-success" onclick="LoadClick()">Load Image</button>
+        </div>
+        <div id="loadingContainer" class="text-center" style="display: none;">
+            <div class="spinner-border"></div>
+            <div id="lblStatus"></div>
+        </div>
+        <div id="imageContainer" style="display: none;">
+            <img src="../public/images/bag.jpg">
+        </div>
+    </div>
+    
+</body>
+</html>

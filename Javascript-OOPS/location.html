@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo-location</title>
+    <script>
+
+        
+        navigator.geolocation.getCurrentPosition(((position)=>
+          document.write(`Latitude:${position.coords.latitude}<br>
+                          Longitude:${position.coords.longitude}`)
+        ));
+
+    </script>
+</head>
+<body>
+    <h1>Get to know your location</h1>
+</body>
+</html>

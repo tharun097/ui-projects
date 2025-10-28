@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        var userDetails = {
+            "Card": "4444555566667890",
+            "Cvv": "4567",
+            "Expiry": "2024"
+        }
+        function Cardnumber(){
+            var card=document.getElementById("txtnumber").value;
+            if(card===userDetails.Card){
+                document.getElementById("txtCvv").disabled=false;
+
+            }
+        }
+
+        function Cvvnumber(){
+            var cvv=document.getElementById("txtCvv").value;
+            if(cvv===userDetails.Cvv){
+                document.getElementById("txtYears").disabled=false;
+            }
+        }
+
+        function lstYears(){
+            var opt=document.getElementById("txtYears").value;
+            if(opt===userDetails.Expiry){
+                document.getElementById("btnPay").disabled=false;
+            }
+        } 
+    </script>
+</head>
+<body class="m-4">
+    <fieldset>
+        <legend align="center">Transaction</legend>
+        <dl>
+            <dt>Card Number</dt>
+            <dd>
+                <input type="text" class="form-control w-25" id="txtnumber" onblur="Cardnumber()" placeholder="Enter Card Number">
+            </dd>
+        </dl>
+        <div>
+            <dt>CVV</dt>
+            <dd>
+                <input type="text" class="form-control w-25" id="txtCvv" onblur="Cvvnumber()" required disabled>
+            </dd>
+        </div>
+        <div id="yearContainer">
+            <dt><label>Select Year</label></dt>
+            <dd>
+                <select class="form-select w-25" id="txtYears" onchange="lstYears()" disabled>
+                    <option>Select year</option>
+                    <option>2026</option>
+                    <option>2025</option>
+                    <option>2024</option>
+                    <option>2023</option>
+                </select>
+            </dd>
+        </div>
+        <div id="btnContainer">
+            <button class="btn btn-info form-control w-25" id="btnPay" disabled>Pay</button>
+        </div>
+    </fieldset>
+</body>
+</html>

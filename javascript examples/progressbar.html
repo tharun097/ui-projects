@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Image</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style type="text/css">
+        @keyframes picture1{
+            from{
+                margin-right:200%;
+                width:70px;
+                height:80px;
+            }
+            25%{
+                border: 2px solid black;
+                width: 320px;
+                height: 300px;
+                margin-left: 1000px;
+            }
+            50%{
+                margin-top: 600px;
+                margin-right: 300px;
+            }
+            to{
+                margin-left: -200%;
+                width:200px;
+                height:200px;
+            }
+        }
+
+        @keyframes picture2{
+            from{
+                margin-right:200%;
+                width:70px;
+                height:80px;
+            }
+            25%{
+                border: 2px solid black;
+                width: 320px;
+                height: 300px;
+                margin-left: 1000px;
+            }
+            50%{
+                margin-top: 600px;
+                margin-right: 300px;
+            }
+            to{
+                margin-left: -200%;
+                width:120px;
+                height:120px;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var count=0;
+        function LoadingStatus(){
+            var img1=document.getElementById("bag");
+            var img2=document.getElementById("trail");
+            document.querySelector("progress").value=count;
+            count++;
+            document.getElementById("lblStatus").innerHTML=`${count}% <br> Please wait...`;
+            if(count==100){
+                document.getElementById("loadingContainer").style.display="none";
+                document.getElementById("imageContainer").style.display="block";
+                img1.style.animationName="picture1";
+                img1.style.animationDuration="5s";
+                img2.style.animationName="picture2";
+                img2.style.animationDelay="4s";
+                img2.style.animationDuration="5s";
+            }
+        }
+        var task;
+        function LoadClick(){
+            task=setInterval(LoadingStatus,50);
+            document.getElementById("buttonContainer").style.display = "none";
+            document.getElementById("loadingContainer").style.display = "block";
+        }
+
+        function PlayClick(){
+            task=setInterval(LoadingStatus,50);
+        }
+        function PauseClick(){
+            clearInterval(task);
+            document.getElementById("lblStatus").innerHTML=`${count}% <br> Paused`;
+        }
+    </script>
+</head>
+<body class="container-fluid d-flex mt-4 justify-content-center align-items-center">
+    <div>
+        <div id="buttonContainer">
+            <button class="btn btn-success" onclick="LoadClick()">Load Image</button>
+        </div>
+        <div id="loadingContainer" class="text-center" style="display: none;">
+            <progress min="1" max="100"></progress>
+            <div>
+                <button class="btn btn-success" onclick="PlayClick()"><span  class="bi bi-play"></span></button>
+                <button class="btn btn-danger" onclick="PauseClick()"><span  class="bi bi-pause"></span></button>
+            </div>
+            <div id="lblStatus"></div>
+        </div>
+        <div id="imageContainer" style="display: none;">
+           <div class="d-flex gap-1 border border-1 border-danger justify-content-center">
+            <img src="../public/images/bag.jpg" id="bag" width="250" height="250" class="mt-2">
+            <figure class="mt-2">
+                <img src="../public/images/trailpics.jpg" id="trail" width="250" height="250">
+            </figure>
+           </div>
+        </div>
+    </div>
+    
+</body>
+</html>

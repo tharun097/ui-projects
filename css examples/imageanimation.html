@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMage Animation</title>
+    <style>
+        body{
+            background-image:radial-gradient(pink,red,blue,green);
+        }
+        div{
+            width: 200px;
+            height: 200px;
+            border: 2px solid black;
+            overflow: hidden;
+            animation-name: zoom;
+            animation-duration: 3s;
+            animation-delay: 1s;
+            animation-direction: alternate;
+            animation-iteration-count: infinite;
+            transition: 3s;
+        }  
+        img{
+            width: 340px;
+            height: 440px;
+            transition: 4s;
+            overflow: hidden;
+        }
+        img:hover{
+            transform: translate(-20px);
+            transition-duration: 1s;
+        }
+        @keyframes zoom{
+            from{
+                margin-left:0%;
+                width: 250px;
+                height: 250px;
+            }25%{
+                transform: rotate(90deg);
+            }
+            50%{
+                margin-top: 200px;
+                width: 300px;
+                height: 400px;
+            }
+            75%{
+                transform: skew(360deg,-180deg);
+            }
+            to{
+                margin-left: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">My Animations</h1>
+    <div>
+        <img src="../public/images/ad8.jpg" width="300" height="200">
+    </div>
+</body>
+</html>

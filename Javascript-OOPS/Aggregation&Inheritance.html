@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code reusability techiniques--Aggregation</title>
+    <script>
+        class hdfc_ver1{
+            Personal = "Personal Banking Services <br>";
+            NRI = "NRI Banking Services <br>";
+            constructor(){
+                document.write(`<b>Welcome to HDFC BANKING SERVICES</b><br>`.fontcolor("green").fontsize("20"));
+                
+            }
+            Print(){
+                document.write(`${this.Personal}<br>${this.NRI}<br>`);
+            }
+        }
+        class hdfc_ver2{
+            Loans = "Personal & Car Loans<br>";
+            Print(){
+                let obj=new hdfc_ver1;
+                obj.Print();
+                document.write(`${this.Loans}`);
+            }
+        }
+
+        <!--Inheritance-->
+        class hdfc_ver3 extends hdfc_ver2{
+            AGRI = "Govt. Bank Schemes<br>";
+            Output(){
+                super.Print();
+                document.write(`${this.AGRI}<br>`);
+            }
+        }
+
+        class hdfc_ver4 extends hdfc_ver3{
+            pros="GOVT Fin. Profits<br>";
+            Print(){
+                super.Output();
+                document.write(`${this.pros}<br>`);
+            }
+        }
+
+        function GetClick(){
+            var val=document.querySelector("select").value;
+            switch(val){
+                case "ver1":
+                        let obj1=new hdfc_ver1;
+                        obj1.Print();
+                        break;
+                case "ver2":
+                        let obj2=new hdfc_ver2;
+                        obj2.Print();
+                        break;
+                case "ver3":
+                        let obj3=new hdfc_ver3;
+                        obj3.Output();
+                        break;
+                case "ver4":
+                        let obj4=new hdfc_ver4;
+                        obj4.Print();
+                        break;
+                default:
+                       document.write("Try Again");
+                       break;
+            }
+        }
+    </script>
+</head>
+<body>
+    <fieldset>
+        <legend>HDFC BANKING SERVICES</legend>
+        <select>
+            <option disabled>Select the version</option>
+            <option value="ver1">Version-1</option>
+            <option value="ver2">Version-2(2009)</option>
+            <option value="ver3">Version-3(2015)</option>
+            <option value="ver4">Version-4(2020)</option>
+        </select>
+        <button onclick="GetClick()">Get</button>
+    </fieldset>
+</body>
+</html>

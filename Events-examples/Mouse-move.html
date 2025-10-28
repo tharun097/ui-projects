@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function SetPosition(e){
+            var flag = document.getElementById("flag");
+            flag.style.position = "fixed";
+            flag.style.top = e.clientY + "px";
+            flag.style.left = e.clientX + "px";
+            document.getElementById("status").innerHTML = `Mouse X Position : ${e.clientX} px <br> Mouse Y Position : ${e.clientY} px`;
+        }
+    </script>
+</head>
+<body onmousemove="SetPosition(event)">
+    <div style="height: 1000px;">
+      move mouse pointer to test.
+      <div id="status"></div>
+    </div>
+    <img src="../public/images/flag.gif" width="50" height="50" id="flag">
+</body>
+</html>

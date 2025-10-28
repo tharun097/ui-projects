@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        #age:valid+span{
+            display: none;
+        }
+        #age:invalid+span{
+            display:block;
+            color: red;
+        }
+        span{
+            color: red;
+        }
+        #pass:valid+span{
+            display: none;
+        }
+        #pass:invalid+span{
+            display:block;
+            color: red;
+        }
+    </style>
+</head>
+<body class="container-fluid w-50 mt-4 bg-secondary border border-3 border-success">
+    <h1 align="center">User Credentials Form</h1>
+    <form>
+        <dl>
+            <dt><input type="hidden" name="UserId" value="ursenemy_btr"></dt>
+            <dt>User Name</dt>
+            <dd><input type="text" value="Tharun" class="form-control w-25" name="UserName"></dd>
+            <dt>Password<span>*</span></dt>
+            <dd><input type="password" name="password" id="pass" class="form-control w-25" pattern="[a-z]{4,10}" required><span>invalid</span></dd>
+            <dt>Age</dt>
+            <dd><input type="number" class="form-control w-25" id="age" min="18" name="Age"><span>value should be above 18</span></dd>
+            <dt>City</dt>
+            <dd>
+                <select class="form-select w-25">
+                    <option class="form-label" disabled>Choose a city</option>
+                    <option>Anantapur</option>
+                    <option>Bengaluru</option>
+                    <option>Mysuru</option>
+                </select>
+            </dd>
+            <dt>Gender</dt>
+            <dd class="form-switch">
+                    <input type="radio" class="form-check-input ms-4" name="gender" value="male"><label class="form-check-label">Male</label>
+                    <input type="radio" class="form-check-input ms-4" name="gender" value="female"><label class="form-check-label">Female</label>
+            </dd>
+            <dt>Audio file</dt>
+            <dd>
+                <audio src="./audio/Kgf Chapter 1 Instrumental.mp3"  controls width="100" height="100"></audio>
+            </dd>
+            <dt>Video files</dt>
+            <dd>
+                <video src="./videos/VID-20210629-WA0017.mp4" class="form-control-file" controls poster="images/BTR.jpg" width="70%" height="200"></video>
+                <video src="./videos/VID-20210629-WA0017.mp4" class="form-control-file" controls poster="images/BTR.jpg" width="70%" height="200"></video>
+                <iframe src="./videos/VID-20210629-WA0017.mp4" title="tharun" width="70%" height="200"></iframe>
+                <embed src="./videos/VID-20210629-WA0017.mp4" width="70%" height="200" controls ><!--HTML~4-->
+                <marquee bgcolor="cyan">Short videos</marquee>
+            </dd>
+            <dt>Upload Shortfilm videos</dt>
+            <dd>
+                <input type="file" class="form-control-file" name="files" accept=".mp4" multiple>
+            </dd>
+        </dl>
+        <button>Save</button>
+    </form>
+</body>
+</html>

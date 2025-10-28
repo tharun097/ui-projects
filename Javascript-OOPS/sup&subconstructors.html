@@ -1,0 +1,17 @@
+<script>
+    class A{
+        Firstname="B";
+        constructor(){
+            document.write(`Super Class Constructor<br>`);
+        }
+    }
+    class B extends A{
+        Lastname="Tharun Kumar Reddy";
+        constructor(){
+            super();
+            document.write(`Derived Class Constructor<br>`);
+        }
+    }
+    let val=new B;
+    document.write(`<b>${val.Firstname}.${val.Lastname}</a>`);
+</script>

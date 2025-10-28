@@ -1,0 +1,9 @@
+.container {
+  border: 2px solid lightgray;
+  padding: 10px;
+  font-family: Arial;
+  color: black;
+  background-color: gray;
+}
+
+/*# sourceMappingURL=mixin.css.map */

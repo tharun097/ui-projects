@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Sign-in</title>
+    <link rel="icon" href="../public/images/amazon-logo.jpg">
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        .main{
+            width:350px;
+            border-radius:18px;
+        }
+        form{
+             position: absolute;
+             left: 580px;
+             height: 350px;
+        }
+        h2{
+            font-weight: unset;
+        }
+        input:focus{
+            box-shadow: 2px 2px 2px 2px skyblue;
+        }
+        p{
+            font-size: 14px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        a{
+            text-decoration: none;
+        }
+        menu{
+            color:rgba(30, 30, 100, 0.9);
+            font-size:13px;
+            position: absolute;
+            left:-10px;
+            top:270px;
+        }
+        summary:hover,details div:hover{
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        fieldset{
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            border-color: black;
+        }
+        legend{
+            color: grey;
+            font-size:12px;
+        }
+        .btn-link{
+            border:1px solid grey;
+            color:rgb(65, 60, 60);
+            text-decoration: none;
+            text-align: center;
+            margin-left:5px;
+            width:300px;
+        }
+    </style>
+</head>
+<body class="container-fluid mt-3">
+    <h1 align="center" class="mb-4"><a href="https://www.amazon.in"><img src="../public/images/amazon.JPG" width="110"></a></h1>
+    <form class="main form-control p-4">
+        <h2>Sign in</h2>
+        <label for="Email or Phonenumber" name="username" class="form-label mt-2"><b>Email or mobile phone number</b></label>
+        <input type="text"  size="35"  name="Email or mobile phone number"> 
+        <button class="btn btn-warning w-100 mt-4">Continue</button>
+        <p class="mt-3">By continuing, you agree to Amazon's <a href="https://www.amazon.com/gp/help/customer/display.html/ref=ap_signin_notification_condition_of_use?ie=UTF8&nodeId=508088">Conditions of Use</a> and <a href="https://www.amazon.com/gp/help/customer/display.html/ref=ap_signin_notification_privacy_notice?ie=UTF8&nodeId=468496">Privacy Notice.</a></p>
+        <br>
+        <menu>
+        <details>
+            <summary><a href="#forgot">Need help?</a></summary>
+            <div id="forgot"><a href="https://www.amazon.com/ap/forgotpassword?showRememberMe=true&openid.pape.max_auth_age=0&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&pageId=usflex&mobileBrowserWeblabTreatment=C&openid.return_to=https%3A%2F%2Fwww.amazon.com%2Fref%3Dnav_ya_signin&prevRID=33QVM4CK8YKH5TV9B2RQ&openid.assoc_handle=usflex&openid.mode=checkid_setup&desktopBrowserWeblabTreatment=C&prepopulatedLoginId=&failedSignInCount=0&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0">Forgot Password?</a></div>
+            <div><a href="https://www.amazon.com/gp/help/customer/account-issues/ref=ap_login_with_otp_claim_collection?ie=UTF8">Other issues with Sign-In</a></div>
+        </details>
+        </menu>
+        <br>
+        <br>
+        <br>
+        <div>
+            <fieldset>
+                <legend align="center">New to Amazon?</legend>
+            </fieldset>
+        </div>
+        <div>
+            <button class="btn btn-link"><a href="https://www.amazon.com/ap/register?"><font color="black">Create your Amazon account</font></a></button>
+        </div>
+    </form>
+</body>
+</html>

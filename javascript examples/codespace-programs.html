@@ -1,0 +1,88 @@
+<script type="text/javascript">
+    <!--Check the value range and return in-range or out of range result.-->
+    function findRange(val,min,max){
+        if(val>=min && val<=max){
+            document.write(`${val} is in between the ${min} and ${max}<br>`);
+        }
+        else{
+            document.write(`${val} is not in between the ${min} and ${max}<br>`);
+        }
+    }
+    findRange(1,1,10);
+    findRange(11,1,10);
+    
+    <!--Find and return the greatest among 3 numbers.-->
+
+    function findGreatest(a,b,c){
+        if(a>b && a>c){
+            document.write(`${a} is bigger  than ${b} and ${c}<br>`);
+        }
+        else if(b>c){
+            document.write(`${b} is bigger  than ${a} and ${c}<br>`);
+        }
+        else if(c>a && c>b){
+            document.write(`${c} is bigger  than ${a} and ${b}<br>`);
+        }
+        else{
+            document.write(`All are equal[${a}==${b}==${c}]<br>`);
+        }
+    }
+    findGreatest(1,2,3);
+    findGreatest(5,2,4);
+    findGreatest(1,1,1);
+    findGreatest(11.5,20.1,3);
+
+    <!--Read multiple values from a function and return the values are for a triangle or for a square or form polygon-->
+
+    function findShape(values){
+        if(values.length<3){
+            document.write(`Please provide valid number of values<br>`);
+        } else {
+            if(values.length===3){
+                document.write(`You entered values for Triangle<br>`);
+            } else if(values.length===4) {
+                document.write(`You entered values for Square or Rectangle<br>`);
+            } else if(values.length>=5) {
+                document.write(`You entered values for Ploygon<br>`);
+            }
+        }
+    }
+    findShape([10,20,30]);
+    findShape([10,20,30,40]);
+    findShape([10,20,30,40,10]);
+    findShape([10,20]);
+
+    <!--Write a program to find the values are for a square or rectangle.-->
+
+    function findSize(side1,side2,side3,side4){
+        if(side1==side2 && side2==side3 && side3==side4){
+            document.write(`Square<br>`);
+        }
+        else{
+            document.write(`Rectangle<br>`);
+        }
+    }
+    findSize(10,10,10,10);
+    findSize(10,20,10,20);
+
+    <!--Write a program to Check if a triangle is equilateral, scalene, or isosceles-->
+
+    function findTriangleType(side1, side2, side3)
+    {
+        if(side1==side2 && side1==side3){
+            document.write(`Equilateral Triangle<br>`);
+        }
+        else if(side1==side2 || side2==side3 || side3==side1){
+            document.write(`Isosceles Traingle<br>`);
+        }
+        else{
+            document.write(`Scalene Triangle<br>`);
+        }
+    }
+
+    findTriangleType(12,12,12) //"Equilateral triangle."
+    findTriangleType(20,20,31) //"Isosceles triangle."
+    findTriangleType(5,4,3) //"Scalene triangle."
+
+    
+</script>

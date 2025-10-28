@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Cards</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        function FetchClick(){
+            alert("Loading Cards..");
+            fetch("https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?sol=1000&api_key=DEMO_KEY")
+            .then(function(res){
+                return res.json();
+            })
+            .then(function(mars){
+                mars.photos.map(function(item){
+                    var card=document.createElement("div");
+                    card.className="card m-2 p-2";
+                    card.style.width="200px";
+                    card.innerHTML=`
+                       <a href="javascript:window.open('${item.img_src}','Space_images','width=300 height=300')"><img src=${item.img_src} height="200" class="card-img-top"></a>
+                       <div class="card-body">
+                         <dl>
+                            <dt>Photo_ID</dt>
+                            <dd>${item.id}</dd>
+                            <dt>Camera_Name</dt>
+                            <dd>${item.camera.full_name}</dd>
+                            <dt>Rover</dt>
+                            <dd>${item.rover.name}</dd>
+                        </dl>
+                        </div>
+                   `;
+                   document.getElementById("photos").appendChild(card);
+                })
+                
+                
+                
+            })
+        }
+    </script>
+</head>
+<body class="container-fluid mt-4">
+    <button class="btn btn-primary" onclick="FetchClick()">Fetch</button>
+    <br><br>
+    <div class="container mt-3 d-flex flex-wrap" id="photos">
+
+    </div>
+</body>
+</html>

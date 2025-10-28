@@ -1,0 +1,10 @@
+<script>
+    
+    document.write(`
+          Server Name | IP : ${location.host}  <br>
+          Protocol : ${location.protocol} - ${(location.protocol==="http:")?"You are using Live Server":"You are using File System"} <br>
+          Port : ${location.port} <br>
+          Url  : ${location.href}-->${location.hostname}-->${location.pathname}
+
+    `);
+</script>

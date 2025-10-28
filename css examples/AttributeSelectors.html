@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <title>Document</title>
+    <style>
+        #search{
+            border-radius:20px;
+        }
+        .search{
+            margin-left: 200px;
+        }
+        option[class]{
+            font-style: italic;
+        }
+        option[class="GoogleBrave"]{
+            color:brown;
+        }
+        option[class^="Google"]{
+            background-color: chartreuse;
+        }
+        option[class$="Google"]{
+            font-size:20px;
+        }
+        option[class|="Google"]{
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        }
+        option[class~="Google"]{
+            font-size: 30px;
+        }
+        body{
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="container-fluid mt-4 p-4 ms-4">
+        <select name="dropdown" class="choose w-75 bg-warning">
+        <option class="GoogleCat">Google</option>
+        <option class="GoogleBrave">Brave</option>
+        <option class="Chromebrowser Google">Chrome</option>
+        <option class="Google-nextstepTCS">TCS</option>
+        <option class="Google ibomma">ibomma</option>
+        </select>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <style>
+        #BB{
+            font-size:40px;
+            color:rgb(32, 15, 54);
+        }
+        #GR{
+            font-size: 40px;
+            color:rgb(65, 62, 62);
+        }
+        #PK{
+            font-size: 40px;
+            color: pink;
+        }
+    </style>
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script>
+        $(()=>{
+            $("#BB").mouseover(()=>{
+                $(".container").html(`<img src="../public/images/Blue&black.jpg" height="250">`);
+            });
+
+            $("#GR").mouseover(()=>{
+                $(".container").html(`<img src="../public/images/Grey.jpg" height=250>`)
+            });
+
+            $("#PK").mouseover(()=>{
+                $(".container").html(`<img src="../public/images/Pink.jpg" height="250">`)
+            });
+        })
+    </script>
+</head>
+<body>
+    <div class="container mt-3" style="border:2px solid black;width:300px;height:300px;" align="center">
+        
+    </div>
+    <div align="center">
+        <span id="BB"   class="bi bi-circle-fill"></span>
+        <span  id="GR"  class="bi bi-circle-fill"></span>
+        <span id="PK"  class="bi bi-circle-fill"></span>
+        
+    </div>
+</body>
+</html>

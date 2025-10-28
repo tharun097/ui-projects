@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using DOM Hierarchy</title>
+    <script type="text/javascript">
+        function bodyload(){
+            classic.src="../public/images/ad2.jpg";
+            window.document.images[0].src = "../public/images/fashion.jpg";
+            window.document.forms[0].elements[2].value="Login";            
+            window.document.forms[0].elements[3].value="Reset";            
+            window.document.forms[0].elements[4].value="Register"; 
+            document.querySelector("a").href="https://www.amazon.in";   
+        }
+        function alertclick(){
+            flag = confirm("You're going to login into this device\nAre you sure?");
+           if(flag==true){
+             document.write("<b><i><font color='red'>Record Deleted Successfully..</font></i></b><br><a href='print.js'>Back</a>");
+           } else {
+             alert("You canceled..");
+           }
+        }
+        function resetclick(){
+            alert("Can you confirm to reset the details \n You've entered");
+        }
+        function DeleteClick(){
+            flag = confirm("Record will be deleted\nAre you sure?");
+            if(flag==true){
+                document.querySelector("p").innerHTML = "<h1><font color='red'>Record Deleted Successfully..</font></h1>";
+            } else {
+               document.querySelector("p").innerText = "Canceled..";
+            }
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <h1>Login form</h1>
+    <img name="classic">
+    <img width="200" height="200" border="1" title="fashions" alt="Loading..">
+        <form>
+            <h3>User Login</h3>
+            <input type="text" placeholder="User Name"> <input placeholder="Password" type="password"> <input type="button" onclick="alertclick()">
+            <input type="button" onmousedown="resetclick()">
+            <input type="button">
+        </form>
+    <div  style="margin-top: 100px;">
+        <a>Register as New User</a>
+    </div>
+    <div>
+        <button onclick="DeleteClick()">Delete</button>
+        <p></p>
+    </div>
+</body>
+</html>

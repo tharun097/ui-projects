@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script type="text/javascript">
+        var userDetails = {
+            "Card": "4444555566667890",
+            "Cvv": "4567",
+            "Expiry": "2024"
+        }
+        function Payclick(){
+            var card=document.getElementById("txtnumber").value;
+            var cvv=document.getElementById("txtCvv").value;
+            var year=document.getElementById("txtYears").value;
+
+            if(card===userDetails.Card){
+                if(cvv===userDetails.Cvv){
+                    if(year===userDetails.Expiry){
+                        document.write(`<font face="Arial" color="green" size="20" class="fst-italic">Transaction Successful...!<span class="bi bi-coin"></span></font>`);
+                    }
+                    else{
+                        document.getElementById("msg").innerHTML="Invalid expiry year";
+                    }
+                }
+                else{
+                    document.getElementById("msg").innerHTML="Invalid Cvv";
+                }
+            }
+            else{
+                document.getElementById("msg").innerHTML="Invalid Card Number";
+            }
+        }
+
+    </script>
+</head>
+<body class="m-4">
+    <fieldset>
+        <legend align="center">Transaction</legend>
+        <dl>
+            <dt>Card Number</dt>
+            <dd>
+                <input type="text" class="form-control w-25" id="txtnumber"  placeholder="Enter Card Number">
+            </dd>
+        </dl>
+        <div>
+            <dt>CVV</dt>
+            <dd>
+                <input type="text" class="form-control w-25" id="txtCvv"  >
+            </dd>
+        </div>
+        <div id="yearContainer">
+            <dt><label>Select Year</label></dt>
+            <dd>
+                <select class="form-select w-25" id="txtYears"  >
+                    <option>Select year</option>
+                    <option>2026</option>
+                    <option>2025</option>
+                    <option>2024</option>
+                    <option>2023</option>
+                </select>
+            </dd>
+        </div>
+        <div id="btnContainer">
+            <button class="btn btn-info form-control w-25" id="btnPay" onclick="Payclick()" >Pay</button>
+            <p align="center" id="msg" style="color:red;"></p>
+        </div>
+    </fieldset>
+</body>
+</html>

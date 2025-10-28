@@ -1,0 +1,24 @@
+<script>
+    class Product{
+        Name="Samsung TV";
+        Price = 45000.44;
+        Qty=0;
+        Stock = true;
+        Cities = ["Delhi", "Hyd"];
+        Rating = { rate: 3.5, count: 4500 };
+        
+        <!--Javascript OOP Methods-->
+        total(){
+            return this.Qty*this.Price;
+        }
+        print(){
+            document.write(`Total=${this.total()}`);
+        }
+    }
+    var pro=new Product;
+    pro.Price=50000;<!--Updation of value-->
+    document.write(`Name=${pro.Name}<br>Price=${pro.Price}<br>Stock=${pro.Stock}<br>Cities=${pro.Cities.toString()},${typeof(pro.Cities)}<br>Rating=${pro.Rating.rate}<br>Views=${pro.Rating.count}<br>`);
+
+    pro.Qty=parseInt(prompt("Enter quantity"));
+    pro.print();
+</script>

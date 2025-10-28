@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/jquery-ui/jquery-ui.css">
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+    <script src="../node_modules/jquery-ui/jquery-ui.js"></script>
+    <script>
+        $(()=>{
+            $("#Date").datepicker();
+
+            $("button").click(()=>{
+                $("p").html(`Hey..!Tharun<br>
+                Your Next DOB(mm/dd/yyyy) is:${$("#Date").val()}`);
+            })
+        })
+
+        
+    </script>
+</head>
+<body>
+    <div>
+        Date:<input type="text" name="date" id="Date">
+        <button  name="dat">Submit</button>
+            <p></p>
+       
+    </div>
+</body>
+</html>
